@@ -23,7 +23,7 @@ export default function Home() {
       <main className="relative z-10 bg-bg">
         <Hero />
         <Manifesto />
-        <div className="relative z-10 py-10">
+        <div className="relative z-10 overflow-x-clip py-10">
           <Marquee items={SKILLS} tilt={-3} tone="ember" />
           <div className="-mt-4">
             <Marquee items={["Available for work", "Let's build something", "Design × Code"]} reverse tilt={2} />

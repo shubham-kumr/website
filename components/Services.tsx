@@ -54,7 +54,7 @@ export default function Services() {
             <span className="font-serif font-normal normal-case italic text-lilac">can</span> do
           </span>
         </h2>
-        <p className="max-w-[340px] text-[14px] leading-[1.6] text-muted">
+        <p className="max-w-[max(340px,17.71vw)] text-[clamp(14px,0.729vw,20px)] leading-[1.6] text-muted">
           End to end, or exactly the part you need. Most of my work lives where design and engineering overlap.
         </p>
       </div>
@@ -69,13 +69,13 @@ export default function Services() {
           >
             <span className="absolute inset-0 origin-bottom scale-y-0 bg-ember transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100" />
             <div className="relative grid grid-cols-[48px_1fr] items-center gap-x-4 gap-y-2 py-7 transition-colors duration-500 group-hover:text-bg sm:grid-cols-[90px_1.2fr_1fr] sm:py-10">
-              <span className="font-mono text-[12px] text-muted transition-colors group-hover:text-bg/70">0{i + 1}</span>
+              <span className="font-mono text-[clamp(12px,0.625vw,17px)] text-muted transition-colors group-hover:text-bg/70">0{i + 1}</span>
               <h3 className="font-display text-[26px] font-medium uppercase leading-none tracking-[-0.02em] transition-transform duration-500 group-hover:translate-x-3 sm:text-[4vw]">
                 {s.title}
               </h3>
               <div className="col-start-2 sm:col-start-3">
-                <p className="text-[14px] leading-[1.6] text-fg/70 transition-colors group-hover:text-bg/80">{s.text}</p>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-bg/60">{s.tags.join(" · ")}</p>
+                <p className="text-[clamp(14px,0.729vw,20px)] leading-[1.6] text-fg/70 transition-colors group-hover:text-bg/80">{s.text}</p>
+                <p className="mt-2 font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-bg/60">{s.tags.join(" · ")}</p>
               </div>
             </div>
           </li>

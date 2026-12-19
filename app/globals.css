@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Wide AND tall enough for the pinned sideways work gallery (matches Work.tsx) */
+@custom-variant pin (@media (min-width: 768px) and (min-height: 560px));
+
 :root {
   --bg: #0b0b0c;
   --bg-2: #141416;
@@ -31,6 +34,7 @@
 
 html {
   background: var(--bg);
+  overflow-x: clip;
 }
 body {
   background: var(--bg);

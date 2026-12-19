@@ -47,7 +47,7 @@ function Ledger() {
       <div className="absolute left-[14%] top-[10%] font-display text-[clamp(28px,5vw,64px)] font-semibold tracking-[-0.03em] text-[#b9a6ff]">
         $48,210<span className="text-white/40">.32</span>
       </div>
-      <div className="absolute left-[14%] top-[28%] rounded-full bg-[#3ee0c5]/15 px-3 py-1 font-mono text-[11px] text-[#3ee0c5]">▲ 12.4% this month</div>
+      <div className="absolute left-[14%] top-[28%] rounded-full bg-[#3ee0c5]/15 px-3 py-1 font-mono text-[clamp(11px,0.573vw,16px)] text-[#3ee0c5]">▲ 12.4% this month</div>
       <div className="absolute inset-x-[14%] bottom-[10%] flex h-[45%] items-end gap-[1.5%]">
         {bars.map((h, i) => (
           <span
@@ -71,7 +71,7 @@ function Atlas() {
           <span key={i} className={`aspect-square ${s}`} style={{ background: colors[i], animation: `spin ${10 + i * 2}s linear infinite ${i % 2 ? "reverse" : ""}` }} />
         ))}
       </div>
-      <span className="absolute bottom-[6%] left-[12%] font-mono text-[11px] uppercase tracking-[0.16em] text-[#0b0b0c]/60">tokens / components / docs</span>
+      <span className="absolute bottom-[6%] left-[12%] font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.16em] text-[#0b0b0c]/60">tokens / components / docs</span>
       <span className="absolute right-[12%] top-[6%] font-serif text-[clamp(28px,4vw,56px)] italic text-[#0b0b0c]">Aa</span>
     </div>
   );

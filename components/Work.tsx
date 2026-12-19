@@ -21,7 +21,7 @@ export default function Work() {
 
       const mm = gsap.matchMedia();
       // Desktop: pin the section and move the strip sideways as you scroll
-      mm.add("(min-width: 768px)", () => {
+      mm.add("(min-width: 768px) and (min-height: 560px)", () => {
         const strip = root.current!.querySelector<HTMLElement>("[data-strip]")!;
         const distance = () => strip.scrollWidth - window.innerWidth;
         const move = gsap.to(strip, {
@@ -47,7 +47,7 @@ export default function Work() {
         gsap.to("[data-count-bar]", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-pin]", start: "top top", end: () => `+=${distance()}`, scrub: true } });
       });
       // Mobile: cards simply rise in
-      mm.add("(max-width: 767px)", () => {
+      mm.add("(max-width: 767px), (max-height: 559px)", () => {
         gsap.utils.toArray<HTMLElement>("[data-card]").forEach((c) =>
           gsap.from(c, { y: 80, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: c, start: "top 90%" } }),
         );
@@ -63,27 +63,27 @@ export default function Work() {
         <h2 className="font-display text-[16vw] font-semibold uppercase leading-[0.85] tracking-[-0.04em] sm:text-[10vw]">
           Selected <span className="font-serif font-normal normal-case italic text-ember">work</span>
         </h2>
-        <p className="max-w-[320px] text-[14px] leading-[1.6] text-muted">
+        <p className="max-w-[max(320px,16.67vw)] text-[clamp(14px,0.729vw,20px)] leading-[1.6] text-muted">
           Concept projects and explorations while full case studies are in progress. Scroll to browse
           <span className="ml-1 font-mono text-fg">({String(PROJECTS.length).padStart(2, "0")})</span>
         </p>
       </div>
 
-      <div data-pin className="relative md:flex md:h-[100svh] md:items-center md:overflow-hidden">
-        <div data-strip className="flex flex-col gap-16 px-5 md:w-max md:flex-row md:gap-[4vw] md:px-10">
+      <div data-pin className="relative pin:flex pin:h-[100svh] pin:items-center pin:overflow-hidden">
+        <div data-strip className="flex flex-col gap-16 px-5 pin:w-max pin:flex-row pin:gap-[4vw] pin:px-10">
           {PROJECTS.map((p, i) => (
-            <article key={p.title} data-card className="group md:w-[64vw] lg:w-[56vw]">
-              <div data-cursor="Concept" className="relative aspect-[4/3] overflow-hidden rounded-[18px] md:aspect-auto md:h-[62svh]">
-                <div data-cover className="absolute inset-0 transition-transform md:inset-[-2%_-7%] duration-[1.2s] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04]">
+            <article key={p.title} data-card className="group pin:w-[min(64vw,110svh)] lg:pin:w-[min(56vw,110svh)]">
+              <div data-cursor="Concept" className="relative aspect-[4/3] overflow-hidden rounded-[18px] pin:aspect-auto pin:h-[62svh]">
+                <div data-cover className="absolute inset-0 transition-transform pin:inset-[-2%_-7%] duration-[1.2s] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04]">
                   <CoverArt cover={p.cover} />
                 </div>
-                <span className="absolute left-4 top-4 rounded-full bg-bg/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-fg backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-bg/70 px-3 py-1 font-mono text-[clamp(10px,0.521vw,14px)] uppercase tracking-[0.16em] text-fg backdrop-blur">
                   Concept · {p.year}
                 </span>
               </div>
               <div className="mt-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:gap-6">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                  <p className="font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.16em] text-muted">
                     {String(i + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")} — {p.kind}
                   </p>
                   <h3 className="mt-2 font-display text-[44px] font-semibold uppercase leading-none tracking-[-0.03em] sm:text-[64px]">
@@ -91,11 +91,11 @@ export default function Work() {
                     <span className="inline-block translate-x-0 text-ember opacity-0 transition-all duration-500 group-hover:translate-x-3 group-hover:opacity-100">↗</span>
                   </h3>
                 </div>
-                <div className="max-w-[320px] pt-1">
-                  <p className="text-[14px] leading-[1.6] text-fg/75">{p.summary}</p>
+                <div className="max-w-[max(320px,16.67vw)] pt-1">
+                  <p className="text-[clamp(14px,0.729vw,20px)] leading-[1.6] text-fg/75">{p.summary}</p>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-line px-3 py-1 text-[12px] text-muted">
+                      <li key={t} className="rounded-full border border-line px-3 py-1 text-[clamp(12px,0.625vw,17px)] text-muted">
                         {t}
                       </li>
                     ))}
@@ -109,20 +109,20 @@ export default function Work() {
           <a
             href={`mailto:${SITE.email}`}
             data-cursor="Say hi"
-            className="group flex aspect-[4/3] flex-col justify-between rounded-[18px] bg-ember p-8 text-bg md:aspect-auto md:h-[62svh] md:w-[34vw] md:self-start"
+            className="group flex aspect-[4/3] flex-col justify-between rounded-[18px] bg-ember p-8 text-bg pin:aspect-auto pin:h-[62svh] pin:w-[34vw] pin:self-start"
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em]">Next project</span>
+            <span className="font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.16em]">Next project</span>
             <span className="font-display text-[44px] font-semibold uppercase leading-[0.9] tracking-[-0.03em] sm:text-[4.6vw]">
               Could be <span className="font-serif font-normal normal-case italic">yours.</span>
             </span>
-            <span className="flex items-center justify-between text-[15px] font-medium">
+            <span className="flex items-center justify-between text-[clamp(15px,0.781vw,22px)] font-medium">
               Start a conversation
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-bg text-[22px] text-ember transition-transform duration-500 group-hover:rotate-45">↗</span>
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-bg text-[clamp(22px,1.146vw,32px)] text-ember transition-transform duration-500 group-hover:rotate-45">↗</span>
             </span>
           </a>
         </div>
 
-        <div className="absolute inset-x-10 bottom-8 hidden h-px bg-line md:block">
+        <div className="absolute inset-x-10 bottom-8 hidden h-px bg-line pin:block">
           <div data-count-bar className="h-full origin-left scale-x-0 bg-fg" />
         </div>
       </div>

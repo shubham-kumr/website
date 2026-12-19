@@ -40,15 +40,15 @@ export default function Nav() {
     <>
       <header ref={root} className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
         <nav className="flex items-center justify-between px-5 py-5 text-[#ede9e2] sm:px-10" aria-label="Main">
-          <a href="#top" className="roll-host font-display text-[20px] font-semibold tracking-[-0.02em]" aria-label="Back to top">
+          <a href="#top" className="roll-host font-display text-[clamp(20px,1.042vw,29px)] font-semibold tracking-[-0.02em]" aria-label="Back to top">
             <Roll>SK©</Roll>
           </a>
 
           <ul className="hidden items-center gap-9 md:flex">
             {NAV.map((n, i) => (
               <li key={n.href}>
-                <a href={n.href} className="roll-host flex items-baseline gap-1.5 text-[14px] font-medium">
-                  <span className="font-mono text-[10px] opacity-50">0{i + 1}</span>
+                <a href={n.href} className="roll-host flex items-baseline gap-1.5 text-[clamp(14px,0.729vw,20px)] font-medium">
+                  <span className="font-mono text-[clamp(10px,0.521vw,14px)] opacity-50">0{i + 1}</span>
                   <Roll>{n.label}</Roll>
                 </a>
               </li>
@@ -57,7 +57,7 @@ export default function Nav() {
 
           <div className="hidden md:block">
             <Magnetic>
-              <a href={`mailto:${SITE.email}`} className="roll-host flex items-center gap-2.5 rounded-full border border-[#ede9e2]/40 px-4 py-2 text-[14px] font-medium">
+              <a href={`mailto:${SITE.email}`} className="roll-host flex items-center gap-2.5 rounded-full border border-[#ede9e2]/40 px-4 py-2 text-[clamp(14px,0.729vw,20px)] font-medium">
                 <span className="pulse-dot h-2 w-2 rounded-full bg-[#3ee0c5]" />
                 <Roll>Let&apos;s talk</Roll>
               </a>
@@ -66,7 +66,7 @@ export default function Nav() {
 
           <button
             type="button"
-            className="font-mono text-[12px] uppercase tracking-[0.16em] md:hidden"
+            className="font-mono text-[clamp(12px,0.625vw,17px)] uppercase tracking-[0.16em] md:hidden"
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -84,7 +84,7 @@ export default function Nav() {
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
       >
-        <div className="flex justify-between font-mono text-[12px] uppercase tracking-[0.16em]">
+        <div className="flex justify-between font-mono text-[clamp(12px,0.625vw,17px)] uppercase tracking-[0.16em]">
           <span>Menu</span>
           <button type="button" onClick={() => setOpen(false)}>
             Close
@@ -99,7 +99,7 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <a href={`mailto:${SITE.email}`} className="text-[15px] font-medium underline underline-offset-4">
+        <a href={`mailto:${SITE.email}`} className="text-[clamp(15px,0.781vw,22px)] font-medium underline underline-offset-4">
           {SITE.email}
         </a>
       </div>

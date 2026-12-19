@@ -87,14 +87,14 @@ export default function Hero() {
   };
 
   return (
-    <section ref={root} id="top" className="relative flex h-[100svh] min-h-[600px] flex-col justify-end overflow-hidden">
+    <section ref={root} id="top" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pt-20">
       <div data-shader className="absolute inset-0">
         <Shader />
       </div>
 
       <div className="relative z-10 px-4 pb-6 sm:px-8 sm:pb-8">
-        <div className="flex items-start justify-between gap-6 text-[13px] sm:text-[15px] text-fg/80" data-fade>
-          <p className="max-w-[300px] leading-[1.5]">
+        <div className="flex items-start justify-between gap-6 text-[clamp(13px,0.677vw,19px)] sm:text-[clamp(15px,0.781vw,22px)] text-fg/80" data-fade>
+          <p className="max-w-[max(300px,15.62vw)] leading-[1.5]">
             Designing interfaces that feel <span className="font-serif text-[1.25em] italic text-fg">obvious</span>, and building them, pixel to production.
           </p>
           <Clock className="text-right" />
@@ -107,11 +107,11 @@ export default function Hero() {
           onPointerEnter={onEnter}
           onPointerMove={onMove}
           onPointerLeave={onLeave}
-          className="mt-6 select-none font-display font-semibold uppercase leading-[0.8] tracking-[-0.045em] text-fg">
-          <span data-line="1" className="block text-[16vw] sm:text-[15.5vw]">
+          className="mt-[min(1.5rem,3svh)] select-none font-display font-semibold uppercase leading-[0.8] tracking-[-0.045em] text-fg">
+          <span data-line="1" className="block text-[min(16vw,26svh)] sm:text-[min(15.5vw,27svh)]">
             <Chars text={SITE.first} />
           </span>
-          <span data-line="2" className="flex items-end justify-end gap-[3vw] text-[16vw] sm:text-[15.5vw]">
+          <span data-line="2" className="flex items-end justify-end gap-[3vw] text-[min(16vw,26svh)] sm:text-[min(15.5vw,27svh)]">
             <span data-fade className="mb-[2.2vw] hidden whitespace-nowrap font-serif text-[2.4vw] font-normal normal-case italic leading-[1.1] tracking-normal text-fg/80 md:block">
               ( {SITE.role.toLowerCase()} )
             </span>
@@ -119,7 +119,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="mt-6 flex items-center border-t border-fg/15 pt-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-fg/60" data-fade>
+        <div className="mt-6 flex items-center border-t border-fg/15 pt-4 font-mono text-[clamp(10px,0.521vw,14px)] sm:text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.16em] text-fg/60" data-fade>
           <span className="flex items-center gap-2 whitespace-nowrap">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-mint" />
             Available<span className="hidden sm:inline"> for work</span>

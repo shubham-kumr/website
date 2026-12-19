@@ -24,10 +24,10 @@ export default function Clock({ className = "" }: { className?: string }) {
 
   const [h, m, s] = (now ?? "--:--:--").split(":");
   return (
-    <p className={`font-mono text-[11px] uppercase leading-[1.8] tracking-[0.14em] text-fg/60 ${className}`}>
+    <p className={`font-mono text-[clamp(11px,0.573vw,16px)] uppercase leading-[1.8] tracking-[0.14em] text-fg/60 ${className}`}>
       <span className="text-fg/85">{SITE.location}</span>
       <br />
-      <span className="text-[20px] tracking-[0.04em] text-fg tabular-nums sm:text-[24px]" aria-live="off">
+      <span className="text-[clamp(20px,1.042vw,29px)] tracking-[0.04em] text-fg tabular-nums sm:text-[24px]" aria-live="off">
         {h}
         <span className="animate-pulse">:</span>
         {m}

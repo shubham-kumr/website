@@ -33,13 +33,13 @@ export default function Manifesto() {
   );
 
   return (
-    <section ref={root} aria-label="Introduction" className="relative px-5 py-32 sm:px-10 sm:py-48">
-      <div className="mb-10 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+    <section ref={root} aria-label="Introduction" className="relative px-5 py-24 sm:px-10 sm:py-[min(12rem,18svh)]">
+      <div className="mb-10 flex items-center gap-4 font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.18em] text-muted">
         <span className="h-px w-10 bg-muted" />
         About me, briefly
       </div>
 
-      <p data-text className="max-w-[1200px] font-display text-[9vw] font-medium leading-[1.02] tracking-[-0.03em] sm:text-[5.4vw]">
+      <p data-text className="max-w-[min(1200px,92vw)] font-display text-[9vw] font-medium leading-[1.02] tracking-[-0.03em] sm:text-[min(5.4vw,9.5svh)] 2xl:max-w-[86vw]">
         {MANIFESTO.split(" ").map((w, i) => (
           <span key={i} data-w className={`inline-block ${ACCENT.has(w) ? "font-serif font-normal italic text-ember" : ""}`}>
             {w}&nbsp;

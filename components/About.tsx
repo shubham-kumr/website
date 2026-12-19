@@ -150,19 +150,19 @@ export default function About() {
     <section ref={root} id="about" aria-label="About" className="grid gap-12 px-5 py-28 sm:px-10 sm:py-40 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
       <div data-portrait className="relative aspect-square overflow-hidden rounded-[24px] bg-bg-2">
         <DotPortrait />
-        <span className="pointer-events-none absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Move your cursor ↗</span>
+        <span className="pointer-events-none absolute bottom-4 left-4 font-mono text-[clamp(10px,0.521vw,14px)] uppercase tracking-[0.16em] text-muted">Move your cursor ↗</span>
       </div>
 
       <div className="flex flex-col justify-between gap-12">
         <div data-copy>
-          <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">( About )</p>
+          <p className="mb-8 font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.18em] text-muted">( About )</p>
           <h2 className="overflow-hidden font-display text-[11vw] font-semibold uppercase leading-[0.9] tracking-[-0.04em] sm:text-[6vw] lg:text-[4.6vw]">
             <span data-line className="block">Two disciplines,</span>
             <span data-line className="block">
               <span className="font-serif font-normal normal-case italic text-mint">one</span> obsession.
             </span>
           </h2>
-          <div className="mt-8 max-w-[560px] space-y-5 overflow-hidden text-[16px] leading-[1.7] text-fg/75 sm:text-[17px]">
+          <div className="mt-8 max-w-[max(560px,29.17vw)] space-y-5 overflow-hidden text-[clamp(16px,0.833vw,23px)] leading-[1.7] text-fg/75 sm:text-[clamp(17px,0.885vw,25px)]">
             <p data-line>
               I&apos;m {SITE.first}. I spent two years doing both design and development at once before taking the leap, and I&apos;m still taking it.
             </p>
@@ -175,11 +175,11 @@ export default function About() {
         <dl data-facts className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2">
           {FACTS.map((f) => (
             <div key={f.k} data-fact className="flex flex-col gap-1.5">
-              <dt className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+              <dt className="flex items-center gap-2 font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.16em] text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
                 {f.k}
               </dt>
-              <dd className="font-display text-[20px] font-medium tracking-[-0.01em]">{f.v}</dd>
+              <dd className="font-display text-[clamp(20px,1.042vw,29px)] font-medium tracking-[-0.01em]">{f.v}</dd>
             </div>
           ))}
         </dl>

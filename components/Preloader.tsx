@@ -54,7 +54,7 @@ export default function Preloader() {
   return (
     <div ref={root} className="fixed inset-0 z-[95] bg-[#070708] text-fg" style={{ clipPath: "inset(0 0 0% 0)" }} aria-hidden="true">
       <div data-inner className="flex h-full flex-col justify-between p-6 sm:p-10">
-        <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        <div className="flex justify-between font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.18em] text-muted">
           <span>Shubham Kumar</span>
           <span>Portfolio ©2026</span>
         </div>
@@ -70,7 +70,7 @@ export default function Preloader() {
             <div data-bar className="h-full origin-left scale-x-0 bg-ember" />
           </div>
           <div className="flex items-end justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Loading experience</span>
+            <span className="font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.18em] text-muted">Loading experience</span>
             <span data-count className="font-display text-[22vw] font-semibold leading-[0.8] tracking-[-0.04em] sm:text-[16vw]">
               000
             </span>

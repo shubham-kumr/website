@@ -57,7 +57,7 @@ export default function Cursor() {
       style={{ width: size, height: size }}
     >
       <span
-        className={`font-mono text-[11px] uppercase tracking-[0.12em] text-bg transition-opacity duration-200 ${label ? "opacity-100" : "opacity-0"}`}
+        className={`font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.12em] text-bg transition-opacity duration-200 ${label ? "opacity-100" : "opacity-0"}`}
       >
         {label}
       </span>
