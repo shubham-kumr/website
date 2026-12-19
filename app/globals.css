@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0b0c;
+  --bg-2: #141416;
+  --text: #ede9e2;
+  --muted: #8d8a84;
+  --line: #26262a;
+  --ember: #ff4d1f;
+  --lilac: #b9a6ff;
+  --mint: #3ee0c5;
+  --cream: #e9e3d6;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ember: var(--ember);
+  --color-lilac: var(--lilac);
+  --color-mint: var(--mint);
+  --color-cream: var(--cream);
+  --font-display: var(--ff-display), "Helvetica Neue", sans-serif;
+  --font-sans: var(--ff-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--ff-serif), Georgia, serif;
+  --font-mono: var(--ff-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+html:not([data-intro="done"]) body {
+  overflow: hidden;
+}
+::selection {
+  background: var(--ember);
+  color: var(--bg);
+}
+
+/* Hide the system cursor where the custom one is active (fine pointers only) */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Film grain over everything */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(4%, -8%); }
+  60% { transform: translate(-3%, 7%); }
+  80% { transform: translate(7%, -2%); }
+  100% { transform: translate(-2%, -5%); }
+}
+
+/* Hover letter roll on links: duplicate text slides up */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.roll > span {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  text-shadow: 0 1.15em currentColor;
+}
+.roll-host:hover .roll > span {
+  transform: translateY(-1.15em);
+}
+
+/* Hero name: comic art shows through the letters in a spotlight around the cursor */
+.comic-fill {
+  color: transparent;
+  background-image: var(--comic, none);
+  background-size: cover;
+  background-position: center 30%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask-image: radial-gradient(circle var(--r, 11vw) at var(--mx, -999px) var(--my, -999px), #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle var(--r, 11vw) at var(--mx, -999px) var(--my, -999px), #000 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.is-comic .comic-fill {
+  opacity: 1;
+}
+
+/* Outline text */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text);
+}
+
+/* Pulsing "available" dot */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Cover art loops */
+@keyframes dash { to { stroke-dashoffset: 0; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes bob { 50% { translate: 0 -8%; } }
+@keyframes breathe { 50% { scale: 1.06; } }
+@keyframes eq { 50% { scale: 1 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
