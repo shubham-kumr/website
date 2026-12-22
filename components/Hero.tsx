@@ -1,146 +1,165 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, onIntro } from "@/lib/gsap";
+import { gsap, useGSAP, onIntro, reduced } from "@/lib/gsap";
 import { SITE } from "@/lib/site";
-import Shader from "@/components/Shader";
-import Clock from "@/components/Clock";
+import Scramble from "@/components/Scramble";
+import { PrimaryButton, SecondaryButton } from "@/components/Buttons";
 
-// Comic pages revealed through the name on hover (files in public/comics)
-const COMICS = Array.from({ length: 9 }, (_, i) => `/comics/comic-${i + 1}.jpg`);
+/*
+ * Landing section: pure black like the footer, with a grid that only shows
+ * inside a soft spotlight around the cursor. The grid cell under the cursor
+ * lights up orange. On touch screens the spotlight drifts on its own.
+ */
 
-function Chars({ text, className = "" }: { text: string; className?: string }) {
-  return (
-    <span className={`relative inline-flex overflow-hidden pb-[0.06em] ${className}`} aria-label={text} role="text">
-      {text.split("").map((c, i) => (
-        <span key={i} data-char className="inline-block" style={{ transform: "translateY(110%)" }} aria-hidden="true">
-          {c}
-        </span>
-      ))}
-      {/* Same letters filled with comic art; only visible in a spotlight around the cursor */}
-      <span data-comic aria-hidden="true" className="comic-fill pointer-events-none absolute inset-0 inline-flex pb-[0.06em]">
-        {text.split("").map((c, i) => (
-          <span key={i} className="inline-block">
-            {c}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
-const CONTACTS = [
-  { label: "GitHub", href: SITE.socials.find((x) => x.label === "GitHub")!.href },
-  { label: "LinkedIn", href: SITE.socials.find((x) => x.label === "LinkedIn")!.href },
-  { label: "Email", href: `mailto:${SITE.email}` },
-];
+const CELL = 72; // grid size in px
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  const light = useRef<HTMLDivElement>(null);
+  const cell = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      // Built now (so selectors resolve inside this component), played after the preloader
       const tl = gsap.timeline({ paused: true });
-      tl.to("[data-char]", { yPercent: 0, y: 0, duration: 1.3, ease: "expo.out", stagger: 0.045 })
-        .from("[data-fade]", { opacity: 0, y: 20, duration: 1, ease: "power3.out", stagger: 0.08, immediateRender: true }, 0.5)
-        .from("[data-shader]", { opacity: 0, scale: 1.15, duration: 2.2, ease: "power2.out", immediateRender: true }, 0);
+      tl.from("[data-line] > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09, immediateRender: true })
+        .from("[data-fade]", { opacity: 0, y: 20, duration: 1, ease: "power3.out", stagger: 0.08, immediateRender: true }, 0.35)
+        .from(light.current, { opacity: 0, duration: 1.6, ease: "power2.out", immediateRender: true }, 0);
       const off = onIntro(() => tl.play());
 
-      // Scroll: the name drifts apart and sinks back as the page moves on
-      const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
-      gsap.to("[data-line='1']", { xPercent: -6, ease: "none", scrollTrigger: st });
-      gsap.to("[data-line='2']", { xPercent: 5, ease: "none", scrollTrigger: st });
-      gsap.to("[data-name]", { yPercent: 40, opacity: 0.15, ease: "none", scrollTrigger: st });
-      return off;
+      // The headline drifts up and fades as the page moves on
+      gsap.to("[data-headline]", {
+        yPercent: -12,
+        opacity: 0.2,
+        ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
+      });
+
+      const el = light.current!;
+      const r = root.current!.getBoundingClientRect();
+      const cta = root.current!.querySelector("[data-cta]")!.getBoundingClientRect();
+      const home = { x: cta.left - r.left + cta.width / 2, y: cta.top - r.top + cta.height / 2 };
+      gsap.set(el, { "--x": `${home.x}px`, "--y": `${home.y}px` });
+
+      if (reduced()) return off;
+
+      // Touch screens: no cursor, so the spotlight wanders slowly by itself
+      if (!window.matchMedia("(pointer: fine)").matches) {
+        const drift = gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: 6, ease: "sine.inOut" } });
+        drift
+          .to(el, { "--x": `${r.width * 0.25}px`, "--y": `${home.y - 160}px` })
+          .to(el, { "--x": `${r.width * 0.75}px`, "--y": `${home.y + 40}px` });
+        return () => {
+          off();
+          drift.kill();
+        };
+      }
+
+      // Fine pointers: the spotlight eases after the cursor, the lit cell snaps to the grid
+      const x = gsap.quickTo(el, "--x", { duration: 0.6, ease: "power3.out" });
+      const y = gsap.quickTo(el, "--y", { duration: 0.6, ease: "power3.out" });
+      const cx = gsap.quickTo(cell.current, "x", { duration: 0.25, ease: "power2.out" });
+      const cy = gsap.quickTo(cell.current, "y", { duration: 0.25, ease: "power2.out" });
+      const move = (e: PointerEvent) => {
+        const b = root.current!.getBoundingClientRect();
+        const px = e.clientX - b.left;
+        const py = e.clientY - b.top;
+        x(px);
+        y(py);
+        cx(Math.floor(px / CELL) * CELL);
+        cy(Math.floor(py / CELL) * CELL);
+        gsap.to(cell.current, { opacity: 1, duration: 0.3, overwrite: "auto" });
+      };
+      // When the cursor leaves, the spotlight drifts back to the call to action
+      const leave = () => {
+        gsap.to(cell.current, { opacity: 0, duration: 0.4, overwrite: "auto" });
+        x(home.x);
+        y(home.y);
+      };
+      const host = root.current!;
+      host.addEventListener("pointermove", move);
+      host.addEventListener("pointerleave", leave);
+      return () => {
+        off();
+        host.removeEventListener("pointermove", move);
+        host.removeEventListener("pointerleave", leave);
+      };
     },
     { scope: root },
   );
 
-  // Comic reveal: spotlight follows the cursor over the name, pages flip while hovering
-  const name = useRef<HTMLHeadingElement>(null);
-  const flip = useRef<ReturnType<typeof setInterval> | null>(null);
-  const page = useRef(0);
-
-  const setPage = (n: number) => {
-    page.current = n % COMICS.length;
-    name.current?.style.setProperty("--comic", `url(${COMICS[page.current]})`);
-  };
-  const onEnter = () => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    // preload so flips are instant
-    COMICS.forEach((src) => (new Image().src = src));
-    setPage(page.current + 1);
-    name.current?.classList.add("is-comic");
-    flip.current = setInterval(() => setPage(page.current + 1), 900);
-  };
-  const onMove = (e: React.PointerEvent) => {
-    name.current?.querySelectorAll<HTMLElement>("[data-comic]").forEach((el) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  };
-  const onLeave = () => {
-    name.current?.classList.remove("is-comic");
-    if (flip.current) clearInterval(flip.current);
-  };
-
   return (
-    <section ref={root} id="top" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pt-20">
-      <div data-shader className="absolute inset-0">
-        <Shader />
-      </div>
+    <section ref={root} id="top" className="font-footer relative flex min-h-[100svh] flex-col overflow-hidden bg-bg-deep px-5 pb-6 pt-24 sm:px-10 sm:pb-8">
+      {/* Spotlight: warm glow plus grid lines, both masked to a circle around --x/--y */}
+      <div
+        ref={light}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: `radial-gradient(circle 260px at var(--x) var(--y), rgba(16,185,129,0.14), transparent 70%),
+            linear-gradient(to right, rgba(250,250,250,0.18) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(250,250,250,0.18) 1px, transparent 1px)`,
+          backgroundSize: `100% 100%, ${CELL}px ${CELL}px, ${CELL}px ${CELL}px`,
+          maskImage: "radial-gradient(circle 320px at var(--x) var(--y), #000 0%, rgba(0,0,0,0.35) 45%, transparent 100%)",
+          WebkitMaskImage: "radial-gradient(circle 320px at var(--x) var(--y), #000 0%, rgba(0,0,0,0.35) 45%, transparent 100%)",
+        }}
+      />
+      {/* The cell under the cursor */}
+      <div
+        ref={cell}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 border border-accent/60 bg-accent/15 opacity-0"
+        style={{ width: CELL + 1, height: CELL + 1 }}
+      />
 
-      <div className="relative z-10 px-4 pb-6 sm:px-8 sm:pb-8">
-        <div className="flex items-start justify-between gap-6 text-[clamp(13px,0.677vw,19px)] sm:text-[clamp(15px,0.781vw,22px)] text-fg/80" data-fade>
-          <p className="max-w-[max(300px,15.62vw)] leading-[1.5]">
-            Designing interfaces that feel <span className="font-serif text-[1.25em] italic text-fg">obvious</span>, and building them, pixel to production.
-          </p>
-          <Clock className="text-right" />
-        </div>
+      {/* Centre: offer, then the call to action as the focal point */}
+      <div data-headline className="relative z-10 flex flex-1 flex-col items-center justify-center py-10 text-center">
+        <p data-fade className="flex items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.04] px-4 py-2 text-[14px] text-fg/80 backdrop-blur-sm">
+          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          Available for new projects
+        </p>
 
-        <h1
-          ref={name}
-          data-name
-          data-cursor-hide
-          onPointerEnter={onEnter}
-          onPointerMove={onMove}
-          onPointerLeave={onLeave}
-          className="mt-[min(1.5rem,3svh)] select-none font-display font-semibold uppercase leading-[0.8] tracking-[-0.045em] text-fg">
-          <span data-line="1" className="block text-[min(16vw,26svh)] sm:text-[min(15.5vw,27svh)]">
-            <Chars text={SITE.first} />
+        <h1 className="mt-8 text-[clamp(40px,7.2vw,136px)] font-medium leading-[0.98] tracking-[-0.04em]">
+          <span data-line className="block overflow-hidden pb-[0.04em]">
+            <span className="block">Websites that bring<span className="max-sm:hidden"> you</span></span>
           </span>
-          <span data-line="2" className="flex items-end justify-end gap-[3vw] text-[min(16vw,26svh)] sm:text-[min(15.5vw,27svh)]">
-            <span data-fade className="mb-[2.2vw] hidden whitespace-nowrap font-serif text-[2.4vw] font-normal normal-case italic leading-[1.1] tracking-normal text-fg/80 md:block">
-              ( {SITE.role.toLowerCase()} )
+          <span data-line className="block overflow-hidden pb-[0.1em]">
+            <span className="block">
+              <span className="sm:hidden">you </span>more <span className="text-accent"><Scramble words={["customers.", "bookings.", "sales."]} className="text-left" /></span>
             </span>
-            <Chars text={SITE.last} />
           </span>
         </h1>
 
-        <div className="mt-6 flex items-center border-t border-fg/15 pt-4 font-mono text-[clamp(10px,0.521vw,14px)] sm:text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.16em] text-fg/60" data-fade>
-          <span className="flex items-center gap-2 whitespace-nowrap">
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-mint" />
-            Available<span className="hidden sm:inline"> for work</span>
-          </span>
-          <ul className="ml-auto flex items-center gap-4 sm:gap-7" aria-label="Find me online">
-            {CONTACTS.map((c) => (
-              <li key={c.label}>
-                <a
-                  href={c.href}
-                  {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="roll-host flex items-center gap-1 text-fg/80 transition-colors hover:text-ember"
-                >
-                  <span className="roll">
-                    <span>{c.label}</span>
-                  </span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <p data-fade className="mt-6 max-w-[620px] text-[clamp(16px,1.05vw,20px)] leading-[1.55] text-fg/65">
+          I&rsquo;m {SITE.first}, a {SITE.role.toLowerCase()}. I design and build fast, good-looking websites for small businesses and startups.
+        </p>
+
+        <div data-fade className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:gap-5">
+          <div data-cta className="cta-halo">
+            <PrimaryButton href="#contact" text="Start your project" size="lg" />
+          </div>
+          <SecondaryButton href="#work" text="See my work" />
         </div>
+
+        <ul data-fade className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-muted">
+          {["Free first call", "Clear price upfront", "No obligation"].map((t) => (
+            <li key={t} className="flex items-center gap-2">
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-accent" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="m3 8.5 3 3 7-7" />
+              </svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Bottom details */}
+      <div data-fade className="relative z-10 flex items-end justify-between gap-6 text-[14px] text-muted">
+        <p className="hidden sm:block">Websites for small businesses &amp; startups</p>
+        <a href="#work" className="flex items-center gap-2 transition-colors hover:text-fg max-sm:mx-auto">
+          Scroll <span aria-hidden="true">↓</span>
+        </a>
+        <p className="hidden sm:block">Based in {SITE.location}</p>
       </div>
     </section>
   );

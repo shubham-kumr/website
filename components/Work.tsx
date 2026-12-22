@@ -1,129 +1,152 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { PROJECTS, SITE } from "@/lib/site";
-import CoverArt from "@/components/Covers";
+import { FEATURED, OPEN_SOURCE } from "@/lib/site";
 
 export default function Work() {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
-      gsap.from("[data-head] > *", {
-        yPercent: 100,
-        opacity: 0,
-        duration: 1.1,
-        ease: "expo.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: "[data-head]", start: "top 85%" },
-      });
-
-      const mm = gsap.matchMedia();
-      // Desktop: pin the section and move the strip sideways as you scroll
-      mm.add("(min-width: 768px) and (min-height: 560px)", () => {
-        const strip = root.current!.querySelector<HTMLElement>("[data-strip]")!;
-        const distance = () => strip.scrollWidth - window.innerWidth;
-        const move = gsap.to(strip, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-pin]",
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-        // Each cover slides inside its frame for a parallax feel
-        gsap.utils.toArray<HTMLElement>("[data-cover]").forEach((c) => {
-          gsap.fromTo(
-            c,
-            { xPercent: -5 },
-            { xPercent: 5, ease: "none", scrollTrigger: { trigger: c.parentElement, containerAnimation: move, start: "left right", end: "right left", scrub: true } },
-          );
-        });
-        gsap.to("[data-count-bar]", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-pin]", start: "top top", end: () => `+=${distance()}`, scrub: true } });
-      });
-      // Mobile: cards simply rise in
-      mm.add("(max-width: 767px), (max-height: 559px)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-card]").forEach((c) =>
-          gsap.from(c, { y: 80, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: c, start: "top 90%" } }),
-        );
-      });
-      return () => mm.revert();
+      gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) =>
+        gsap.from(el, { y: 60, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }),
+      );
+      // The screenshot drifts slightly inside its frame
+      gsap.fromTo("[data-shot]", { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: "[data-frame]", start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.from("[data-phone]", { y: 120, ease: "none", scrollTrigger: { trigger: "[data-frame]", start: "top bottom", end: "center center", scrub: true } });
     },
     { scope: root },
   );
 
-  return (
-    <section ref={root} id="work" aria-label="Selected work" className="pt-28 sm:pt-40">
-      <div data-head className="flex flex-wrap items-end justify-between gap-6 overflow-hidden px-5 pb-10 sm:px-10 sm:pb-14">
-        <h2 className="font-display text-[16vw] font-semibold uppercase leading-[0.85] tracking-[-0.04em] sm:text-[10vw]">
-          Selected <span className="font-serif font-normal normal-case italic text-ember">work</span>
-        </h2>
-        <p className="max-w-[max(320px,16.67vw)] text-[clamp(14px,0.729vw,20px)] leading-[1.6] text-muted">
-          Concept projects and explorations while full case studies are in progress. Scroll to browse
-          <span className="ml-1 font-mono text-fg">({String(PROJECTS.length).padStart(2, "0")})</span>
-        </p>
-      </div>
+  const Wrap = FEATURED.url ? "a" : "div";
 
-      <div data-pin className="relative pin:flex pin:h-[100svh] pin:items-center pin:overflow-hidden">
-        <div data-strip className="flex flex-col gap-16 px-5 pin:w-max pin:flex-row pin:gap-[4vw] pin:px-10">
-          {PROJECTS.map((p, i) => (
-            <article key={p.title} data-card className="group pin:w-[min(64vw,110svh)] lg:pin:w-[min(56vw,110svh)]">
-              <div data-cursor="Concept" className="relative aspect-[4/3] overflow-hidden rounded-[18px] pin:aspect-auto pin:h-[62svh]">
-                <div data-cover className="absolute inset-0 transition-transform pin:inset-[-2%_-7%] duration-[1.2s] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04]">
-                  <CoverArt cover={p.cover} />
-                </div>
-                <span className="absolute left-4 top-4 rounded-full bg-bg/70 px-3 py-1 font-mono text-[clamp(10px,0.521vw,14px)] uppercase tracking-[0.16em] text-fg backdrop-blur">
-                  Concept · {p.year}
-                </span>
+  return (
+    <section ref={root} id="work" aria-label="Work" className="px-5 py-28 sm:px-10 sm:py-40">
+      <div className="mx-auto max-w-[1400px]">
+        <div data-rise className="mb-12 flex flex-wrap items-end justify-between gap-6 sm:mb-16">
+          <h2 className="font-display text-[clamp(44px,6vw,110px)] font-semibold leading-[0.9] tracking-[-0.04em]">
+            Recent <span className="font-serif font-normal italic text-accent">work</span>
+          </h2>
+          <p className="max-w-[380px] text-[clamp(15px,0.83vw,19px)] leading-[1.6] text-muted">
+            Real businesses, real customers. Every site is designed around one goal: getting visitors to get in touch.
+          </p>
+        </div>
+
+        {/* Featured case study */}
+        <article data-rise>
+          <Wrap
+            {...(FEATURED.url ? { href: FEATURED.url, target: "_blank", rel: "noopener noreferrer" } : {})}
+            data-frame
+            className="group relative block aspect-[16/10] overflow-hidden rounded-[20px] bg-bg-2 sm:rounded-[28px]"
+          >
+            <div data-shot className="absolute inset-[-5%_0]">
+              <Image
+                src={FEATURED.images.hero}
+                alt={`${FEATURED.title} website, home page`}
+                fill
+                sizes="(min-width: 1400px) 1400px, 100vw"
+                className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03]"
+                priority
+              />
+            </div>
+            {/* Phone view, overlapping the corner on larger screens */}
+            <div
+              data-phone
+              className="absolute bottom-[6%] right-[4%] hidden w-[17%] overflow-hidden rounded-[22px] border-[5px] border-[#111] shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)] md:block"
+            >
+              <Image src={FEATURED.images.mobile} alt={`${FEATURED.title} website on a phone`} width={780} height={1688} sizes="20vw" className="h-auto w-full" />
+            </div>
+          </Wrap>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-[1fr_1.2fr] md:gap-16">
+            <div>
+              <p className="font-mono text-[clamp(11px,0.573vw,15px)] uppercase tracking-[0.16em] text-muted">
+                {FEATURED.kind} · {FEATURED.year}
+              </p>
+              <h3 className="mt-3 font-display text-[clamp(36px,3.6vw,68px)] font-semibold leading-none tracking-[-0.03em]">{FEATURED.title}</h3>
+            </div>
+            <div>
+              <p className="text-[clamp(16px,0.94vw,20px)] leading-[1.6] text-fg/80">{FEATURED.summary}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {FEATURED.did.map((t) => (
+                  <li key={t} className="rounded-full border border-line px-3.5 py-1.5 text-[clamp(13px,0.68vw,16px)] text-muted">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-5 font-medium">
+                {FEATURED.url && (
+                  <a href={FEATURED.url} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-4 hover:underline">
+                    Visit the live site ↗
+                  </a>
+                )}
+                {FEATURED.code && (
+                  <a href={FEATURED.code} target="_blank" rel="noopener noreferrer" className="text-fg/80 underline-offset-4 hover:text-fg hover:underline">
+                    View the code ↗
+                  </a>
+                )}
               </div>
-              <div className="mt-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:gap-6">
-                <div>
-                  <p className="font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.16em] text-muted">
-                    {String(i + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")} — {p.kind}
-                  </p>
-                  <h3 className="mt-2 font-display text-[44px] font-semibold uppercase leading-none tracking-[-0.03em] sm:text-[64px]">
-                    {p.title}
-                    <span className="inline-block translate-x-0 text-ember opacity-0 transition-all duration-500 group-hover:translate-x-3 group-hover:opacity-100">↗</span>
-                  </h3>
-                </div>
-                <div className="max-w-[max(320px,16.67vw)] pt-1">
-                  <p className="text-[clamp(14px,0.729vw,20px)] leading-[1.6] text-fg/75">{p.summary}</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-line px-3 py-1 text-[clamp(12px,0.625vw,17px)] text-muted">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            </div>
+          </div>
+        </article>
+
+        {/* Open-source projects, each with a live site and its code */}
+        <div data-rise className="mt-20 flex items-center gap-4 font-mono text-[12px] uppercase tracking-[0.16em] text-muted sm:mt-28">
+          <span className="h-px w-10 bg-muted" />
+          Open source · live on the web, code on GitHub
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {OPEN_SOURCE.map((p) => (
+            <article key={p.title} data-rise className="group flex flex-col">
+              <a
+                href={p.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title}: open the live site`}
+                className="relative block aspect-[4/3] overflow-hidden rounded-[18px] bg-bg-2"
+              >
+                <Image
+                  src={p.image}
+                  alt={`${p.title} live site`}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  style={{ objectPosition: p.focus }}
+                  className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04]"
+                />
+              </a>
+              <div className="mt-4 flex items-baseline justify-between gap-4">
+                <h3 className="font-display text-[26px] font-semibold tracking-[-0.02em]">{p.title}</h3>
+                <p className="text-[14px] text-muted">{p.kind}</p>
+              </div>
+              <p className="mt-2 text-[15px] leading-[1.55] text-fg/75">{p.summary}</p>
+              <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">{p.tags.join(" · ")}</p>
+              <div className="mt-4 flex gap-2">
+                <a href={p.live} target="_blank" rel="noopener noreferrer" className="rounded-full bg-fg px-4 py-2 text-[14px] font-medium text-bg transition-colors hover:bg-accent">
+                  Live site ↗
+                </a>
+                <a href={p.code} target="_blank" rel="noopener noreferrer" className="rounded-full border border-fg/25 px-4 py-2 text-[14px] font-medium text-fg/85 transition-colors hover:border-fg hover:text-fg">
+                  Code on GitHub ↗
+                </a>
               </div>
             </article>
           ))}
 
-          {/* Closing card */}
           <a
-            href={`mailto:${SITE.email}`}
-            data-cursor="Say hi"
-            className="group flex aspect-[4/3] flex-col justify-between rounded-[18px] bg-ember p-8 text-bg pin:aspect-auto pin:h-[62svh] pin:w-[34vw] pin:self-start"
+            data-rise
+            href="#contact"
+            className="group flex aspect-[4/3] flex-col justify-between self-start rounded-[18px] bg-accent p-7 text-bg"
           >
-            <span className="font-mono text-[clamp(11px,0.573vw,16px)] uppercase tracking-[0.16em]">Next project</span>
-            <span className="font-display text-[44px] font-semibold uppercase leading-[0.9] tracking-[-0.03em] sm:text-[4.6vw]">
-              Could be <span className="font-serif font-normal normal-case italic">yours.</span>
+            <span className="font-mono text-[12px] uppercase tracking-[0.16em]">Next project</span>
+            <span className="font-display text-[clamp(32px,2.6vw,48px)] font-semibold leading-[0.95] tracking-[-0.03em]">
+              Your website <span className="font-serif font-normal italic">could be next.</span>
             </span>
-            <span className="flex items-center justify-between text-[clamp(15px,0.781vw,22px)] font-medium">
-              Start a conversation
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-bg text-[clamp(22px,1.146vw,32px)] text-ember transition-transform duration-500 group-hover:rotate-45">↗</span>
+            <span className="flex items-center justify-between font-medium">
+              Let&apos;s talk
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-bg text-[22px] text-accent transition-transform duration-500 group-hover:rotate-45">↗</span>
             </span>
           </a>
-        </div>
-
-        <div className="absolute inset-x-10 bottom-8 hidden h-px bg-line pin:block">
-          <div data-count-bar className="h-full origin-left scale-x-0 bg-fg" />
         </div>
       </div>
     </section>

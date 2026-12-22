@@ -39,7 +39,7 @@ export default function Nav() {
   return (
     <>
       <header ref={root} className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
-        <nav className="flex items-center justify-between px-5 py-5 text-[#ede9e2] sm:px-10" aria-label="Main">
+        <nav className="flex items-center justify-between px-5 py-5 text-[#fafafa] sm:px-10" aria-label="Main">
           <a href="#top" className="roll-host font-display text-[clamp(20px,1.042vw,29px)] font-semibold tracking-[-0.02em]" aria-label="Back to top">
             <Roll>SK©</Roll>
           </a>
@@ -57,9 +57,9 @@ export default function Nav() {
 
           <div className="hidden md:block">
             <Magnetic>
-              <a href={`mailto:${SITE.email}`} className="roll-host flex items-center gap-2.5 rounded-full border border-[#ede9e2]/40 px-4 py-2 text-[clamp(14px,0.729vw,20px)] font-medium">
-                <span className="pulse-dot h-2 w-2 rounded-full bg-[#3ee0c5]" />
-                <Roll>Let&apos;s talk</Roll>
+              <a href="#contact" className="roll-host flex items-center gap-2.5 rounded-full border border-[#fafafa]/40 px-4 py-2 text-[clamp(14px,0.729vw,20px)] font-medium">
+                <span className="pulse-dot h-2 w-2 rounded-full bg-[#10b981]" />
+                <Roll>Start a project</Roll>
               </a>
             </Magnetic>
           </div>
@@ -74,13 +74,13 @@ export default function Nav() {
             Menu
           </button>
         </nav>
-        <div className="h-px origin-left scale-x-0 bg-[#ede9e2]/60" data-progress />
+        <div className="h-px origin-left scale-x-0 bg-[#fafafa]/60" data-progress />
       </header>
 
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-[60] flex flex-col justify-between bg-ember p-6 text-bg transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] md:hidden ${
+        className={`fixed inset-0 z-[60] flex flex-col justify-between bg-accent p-6 text-bg transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] md:hidden ${
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
       >

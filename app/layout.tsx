@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -28,20 +28,22 @@ const sans = localFont({
 });
 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--ff-serif" });
+// Footer font: a close free match for the reference footer (swap here to change it)
+const footer = Inter_Tight({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-footer" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-mono" });
 
 export const metadata: Metadata = {
-  title: "Shubham Kumar — Designer & Developer",
-  description: "Shubham Kumar designs interfaces and builds them: UX, interface design, design systems and front-end development.",
+  title: "Shubham Kumar — Websites for small businesses & startups",
+  description: "I design and build fast, good-looking websites that bring you customers. Landing pages, business websites and custom web apps.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable} antialiased`}>
+    <html lang="en" data-intro="done" className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable} ${footer.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
