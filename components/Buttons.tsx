@@ -1,5 +1,6 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { ScrambleLabel } from "@/components/Scramble";
 
 /*
@@ -12,7 +13,7 @@ const base =
   "group flex items-center rounded-full font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const regular = "h-14 text-[clamp(16px,0.94vw,19px)]";
 
-type LinkProps = { href: string; text: string; onClick?: () => void; external?: boolean };
+type LinkProps = { href: string; text: string; onClick?: (e: MouseEvent) => void; external?: boolean };
 
 const linkAttrs = ({ href, onClick, external }: LinkProps) => ({
   href,
@@ -27,13 +28,13 @@ export function PrimaryButton(props: LinkProps & { arrow?: "right" | "down"; siz
   const path = props.arrow === "down" ? "M12 5v14M6 13l6 6 6-6" : "M5 12h14M13 6l6 6-6 6";
   const slide = props.arrow === "down" ? ["group-hover:translate-y-8", "-translate-y-8 group-hover:translate-y-0"] : ["group-hover:translate-x-8", "-translate-x-8 group-hover:translate-x-0"];
   return (
-    <a {...linkAttrs(props)} className={`${base} ${lg ? "h-16 pl-9 pr-1.5 text-[clamp(17px,1.15vw,21px)]" : `${regular} pl-7 pr-1.5`} relative gap-5 overflow-hidden bg-fg text-bg ring-1 ring-fg transition-colors duration-500 hover:text-fg`}>
+    <a {...linkAttrs(props)} className={`${base} ${lg ? "h-16 pl-9 pr-1.5 text-[clamp(17px,1.15vw,21px)]" : `${regular} pl-7 pr-1.5`} relative gap-5 overflow-hidden bg-fg text-bg ring-1 ring-fg transition-colors duration-500 hover:text-[#0a0a0a]`}>
       <span
         aria-hidden="true"
         className={`absolute right-1.5 top-1.5 ${dot} rounded-full bg-signal transition-transform duration-700 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-[9]`}
       />
       <ScrambleLabel text={props.text} />
-      <span aria-hidden="true" className={`relative grid ${dot} place-items-center overflow-hidden rounded-full text-fg`}>
+      <span aria-hidden="true" className={`relative grid ${dot} place-items-center overflow-hidden rounded-full text-[#0a0a0a]`}>
         <svg viewBox="0 0 24 24" className={`h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] ${slide[0]}`} fill="none" stroke="currentColor" strokeWidth="2">
           <path d={path} />
         </svg>

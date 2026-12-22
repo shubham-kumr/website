@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { reduced } from "@/lib/gsap";
 
 const CHARS = "/!<>-_\\[]{}=+*^?#";
@@ -72,6 +72,45 @@ export default function Scramble({ words, hold = 1.6, speed = 0.8, className = "
       <span aria-hidden="true" className="absolute inset-0">
         {text}
       </span>
+    </span>
+  );
+}
+
+/** Scrambles from the old text to the new one whenever `text` changes, and glides to the new width. */
+export function ScrambleText({ text, speed = 0.7 }: { text: string; speed?: number }) {
+  const [shown, setShown] = useState(text);
+  const box = useRef<HTMLSpanElement>(null);
+  const sizer = useRef<HTMLSpanElement>(null);
+  const before = useRef(text);
+
+  useLayoutEffect(() => {
+    const from = before.current;
+    before.current = text;
+    if (from === text) return;
+    if (reduced()) {
+      const id = requestAnimationFrame(() => setShown(text));
+      return () => cancelAnimationFrame(id);
+    }
+    // Measure both texts at the current font size, then animate between them
+    const node = sizer.current!.firstChild!;
+    const to = sizer.current!.offsetWidth;
+    node.nodeValue = from;
+    const start = sizer.current!.offsetWidth;
+    node.nodeValue = text;
+    // Growing makes room straight away; shrinking waits until the old tail is being erased
+    const frames =
+      to > start
+        ? [{ width: `${start}px`, easing: "cubic-bezier(.3,1,.3,1)" }, { width: `${to}px` }]
+        : [{ width: `${start}px` }, { width: `${start}px`, offset: Math.min(0.95, text.length / Math.max(from.length, text.length)) }, { width: `${to}px` }];
+    box.current!.animate(frames, speed * 1000);
+    return scramble(from, text, speed * 1000, setShown);
+  }, [text, speed]);
+
+  // Scramble symbols can be wider than letters: cut them off just past the box, never outside the pill
+  return (
+    <span ref={box} className="relative inline-block whitespace-nowrap [clip-path:inset(-0.3em_-0.25em)]">
+      <span ref={sizer} className="invisible inline-block">{text}</span>
+      <span className="absolute left-0 top-0">{shown}</span>
     </span>
   );
 }

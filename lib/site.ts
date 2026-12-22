@@ -13,6 +13,9 @@ export const SITE = {
   // Booking link for the "Book a Call" button (e.g. a Calendly or Cal.com URL).
   // While empty, the button opens an email asking for a call.
   call: "",
+  // Where the project form is sent: an endpoint that accepts a JSON POST, such as
+  // a Formspree form URL. While empty, the form opens the visitor's email app.
+  form: "",
   // TODO: replace with your profile URLs
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com" },
@@ -100,6 +103,9 @@ export const PACKAGES = [
     featured: false,
   },
 ];
+
+/* Posts listed under "Thoughts" in the navbar, newest first, e.g. { title: "…", date: "Jan 2027", href: "https://…" } */
+export const THOUGHTS: { title: string; date: string; href: string }[] = [];
 
 export const PROCESS = [
   { step: "Free call", text: "Tell me about your business and what the site should do. You get a clear plan and price, no obligation." },

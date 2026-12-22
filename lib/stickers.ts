@@ -259,3 +259,9 @@ export const LINES = {
   hover: ["Hello!", "Pick me up?", "That tickles.", "Careful, fresh paint."],
   grab: ["Whoa, up we go!", "I can see the headline from here.", "Don't let go.", "Wheee!"],
 };
+
+/* What the face in the toolbar says. */
+export const NAV_LINES = {
+  idle: ["Psst, click me.", "I see your cursor.", "Best seat in the house.", "My friends are down there."],
+  hover: ["Hello!", "Want to play?", "I'm watching you."],
+};

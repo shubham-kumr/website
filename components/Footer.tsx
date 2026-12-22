@@ -4,27 +4,58 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { SITE } from "@/lib/site";
 import Scramble from "@/components/Scramble";
+import { CALL_URL, openBooking } from "@/components/Booking";
 import { PrimaryButton, SecondaryButton } from "@/components/Buttons";
 import StickerDrop from "@/components/StickerDrop";
 
-const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+const parts = { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit" } as const;
+const time24 = new Intl.DateTimeFormat("en-GB", { ...parts, hour12: false });
+const time12 = new Intl.DateTimeFormat("en-US", { ...parts, hour12: true });
 
-/** Live clock in India Standard Time; renders after mount to avoid a hydration mismatch. */
+/**
+ * Live clock in India Standard Time; renders after mount to avoid a hydration
+ * mismatch. Clicking it switches between 24 and 12 hours, and that is remembered.
+ */
 function Clock() {
-  const [now, setNow] = useState<string | null>(null);
+  const [now, setNow] = useState<Date | null>(null);
+  const [h12, setH12] = useState(false);
   useEffect(() => {
-    const tick = () => setNow(time.format(new Date()));
+    const restore = () => {
+      try {
+        setH12(localStorage.getItem("clock") === "12");
+      } catch {
+        // Storage can be blocked; start with 24 hours
+      }
+    };
+    const tick = () => setNow(new Date());
+    restore();
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
+
+  const toggle = () => {
+    setH12(!h12);
+    try {
+      localStorage.setItem("clock", h12 ? "24" : "12");
+    } catch {
+      // The clock still changes for this visit
+    }
+  };
+
   return (
-    <p className="font-medium tabular-nums text-fg" aria-live="off">
-      {now ?? "--:--:--"} IST
-    </p>
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={h12}
+      aria-label="12-hour clock"
+      title={h12 ? "Switch to 24-hour" : "Switch to 12-hour"}
+      className="-my-2 cursor-pointer rounded-full px-4 py-2 font-dots text-[clamp(21px,1.5vw,29px)] font-black leading-none tabular-nums text-fg transition-colors duration-200 [font-variation-settings:'ROND'_100] hover:bg-fg/[0.06] focus-visible:outline-2 focus-visible:outline-accent"
+    >
+      {now ? (h12 ? time12 : time24).format(now) : "--:--:--"} IST
+    </button>
   );
 }
-
 
 export default function Footer() {
   const root = useRef<HTMLDivElement>(null);
@@ -70,7 +101,6 @@ export default function Footer() {
   };
 
   const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("New website project")}`;
-  const call = SITE.call || `mailto:${SITE.email}?subject=${encodeURIComponent("Let's book a call")}`;
 
   return (
     <div
@@ -81,11 +111,11 @@ export default function Footer() {
     >
       <footer
         ref={inner}
-        className={`${reveal ? "fixed bottom-0 left-0" : "relative"} font-footer flex min-h-[100svh] w-full flex-col items-center justify-between bg-bg-deep px-5 pb-28 pt-[clamp(20px,5svh,64px)] text-center sm:px-10`}
+        className={`${reveal ? "fixed bottom-0 left-0" : "relative"} font-footer flex min-h-[100svh] w-full flex-col items-center justify-between bg-bg-deep px-5 pb-28 pt-20 text-center sm:px-10`}
       >
         <div data-rise className="flex flex-1 flex-col items-center justify-center">
           <p className="mb-[clamp(10px,2.5svh,28px)] text-[clamp(16px,1vw,20px)] text-muted">Still here?</p>
-          <h2 className="text-[clamp(44px,min(7vw,12svh),132px)] font-medium leading-[1] tracking-[-0.035em]">
+          <h2 className="whitespace-nowrap text-[clamp(min(44px,calc((100vw-40px)/7.6)),min(7vw,12svh),132px)] font-medium leading-[1] tracking-[-0.035em]">
             Let&rsquo;s work on your
             <span className="flex items-center justify-center gap-[0.35em]">
               next
@@ -98,7 +128,7 @@ export default function Footer() {
 
           <div className="mt-[clamp(20px,5svh,56px)] flex flex-wrap justify-center gap-3 sm:gap-4">
             <PrimaryButton href={mail} onClick={onEmail} text="Email Me" />
-            <SecondaryButton href={call} external={!!SITE.call} text="Book a Call" tag="Free" />
+            <SecondaryButton href={CALL_URL} onClick={openBooking} text="Book a Call" tag="Free" />
           </div>
         </div>
 

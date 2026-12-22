@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Instrument_Serif, Inter_Tight, Caveat, JetBrains_Mono, Oswald, Unbounded } from "next/font/google";
+import { Doto, Instrument_Serif, Inter_Tight, Caveat, JetBrains_Mono, Oswald, Unbounded } from "next/font/google";
+import InlineScript from "@/components/InlineScript";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -37,6 +38,8 @@ const wordmark = Unbounded({ subsets: ["latin"], weight: "700", variable: "--ff-
 // Handwritten notes in the landing section
 const hand = Caveat({ subsets: ["latin"], weight: "500", variable: "--ff-hand" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-mono" });
+// Dot-matrix digits for the footer clock; ROND makes the dots round
+const dots = Doto({ subsets: ["latin"], axes: ["ROND"], variable: "--ff-dots" });
 
 export const metadata: Metadata = {
   title: "Shubham Kumar — Websites for small businesses & startups",
@@ -49,8 +52,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-intro="done" className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable} ${footer.variable} ${cond.variable} ${wordmark.variable} ${hand.variable} antialiased`}>
-      <body>{children}</body>
+    <html lang="en" data-intro="done" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable} ${footer.variable} ${cond.variable} ${wordmark.variable} ${hand.variable} ${dots.variable} antialiased`}>
+      <body>
+        {/* Restore the visitor's saved theme before anything is painted */}
+        <InlineScript html={`try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}`} />
+        {children}
+      </body>
     </html>
   );
 }

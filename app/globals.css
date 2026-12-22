@@ -16,7 +16,25 @@
   --signal: #22c55e;
   color-scheme: light;
 }
-
+/* Set by ThemeToggle */
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --bg-deep: #0f0f0f;
+  --bg-2: #171717;
+  --text: #f5f5f5;
+  --muted: #9a9a9a;
+  --line: #2a2a2a;
+  --accent: #f5f5f5;
+  color-scheme: dark;
+}
+/* The theme button shows what is on now: sun in light, moon in dark */
+.theme-moon,
+[data-theme="dark"] .theme-sun {
+  display: none;
+}
+[data-theme="dark"] .theme-moon {
+  display: block;
+}
 @theme inline {
   --color-bg: var(--bg);
   --color-signal: var(--signal);
@@ -33,6 +51,7 @@
   --font-footer: var(--ff-footer), ui-sans-serif, system-ui, sans-serif;
   --font-cond: var(--ff-cond), "Arial Narrow", sans-serif;
   --font-wordmark: var(--ff-wordmark), "Arial Black", sans-serif;
+  --font-dots: var(--ff-dots), ui-monospace, monospace;
   --font-hand: var(--ff-hand), cursive;
 }
 
@@ -119,6 +138,60 @@ body {
   97.5% { transform: scaleY(0.1); }
 }
 
+/* Landing section: lines rise in; one sticker is swapped, the other repaired */
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+}
+@keyframes rise {
+  from { transform: translateY(40%); opacity: 0; }
+}
+.swap-in {
+  transform: rotate(-8deg);
+  animation: swap-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes swap-in {
+  from { transform: rotate(-60deg) scale(0); }
+}
+.fix-up {
+  transform: rotate(5deg);
+  animation: fix-up 1.8s backwards;
+}
+@keyframes fix-up {
+  0% { transform: rotate(-24deg) scale(0.86); filter: grayscale(1); opacity: 0; }
+  12%, 50% { transform: rotate(-24deg) scale(0.86); filter: grayscale(1); opacity: 0.6; }
+  58% { transform: rotate(-30deg) scale(0.86); filter: grayscale(1); opacity: 0.6; }
+  76% { transform: rotate(11deg) scale(1.1); filter: grayscale(0); opacity: 1; }
+}
+
+/* The project form: fades and rises in, and back out where the browser supports it */
+.booking {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1), display 0.4s allow-discrete, overlay 0.4s allow-discrete;
+}
+.booking[open] {
+  opacity: 1;
+  transform: none;
+}
+.booking::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.3s, display 0.4s allow-discrete, overlay 0.4s allow-discrete;
+}
+.booking[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .booking[open] {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  .booking[open]::backdrop {
+    opacity: 0;
+  }
+}
+
 /* Attention ring for the main call to action: a light travelling round the
    button plus a soft breathing glow behind it */
 @property --halo {
@@ -154,6 +227,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
