@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
+import Blank, { control } from "@/components/Blank";
 import { SubmitButton } from "@/components/Buttons";
 import { Face, FACES } from "@/components/Face";
+import { send } from "@/lib/send";
 import { PACKAGES, SITE } from "@/lib/site";
 
 /*
@@ -26,25 +28,6 @@ export const CALL_URL = SITE.call || "#contact";
 const phrase = (name: string) => `a ${name.toLowerCase()}`;
 const TYPES = [...PACKAGES.map((p) => phrase(p.name)), "a website redesign", "some advice first"];
 const EMPTY = { name: "", type: phrase(PACKAGES.find((p) => p.featured)?.name ?? PACKAGES[0].name), email: "", message: "" };
-
-/* A blank is a dashed pill until it is filled in, then a solid one, like the hero's two pills */
-const blank = "relative inline-block max-w-full rounded-[0.42em] border-2 align-middle leading-[1.2] text-fg transition-colors duration-300 hover:border-fg/60 focus-within:border-solid focus-within:!border-fg";
-const look = (filled: boolean) => (filled ? "border-transparent bg-fg/[0.07]" : "border-dashed border-fg/35");
-const pad = "px-[0.36em] py-[0.12em]";
-// Taken out of the layout, or the browser's default field width would stretch the pill
-const control = `${pad} absolute inset-0 h-full w-full appearance-none bg-transparent outline-none placeholder:text-muted/60`;
-
-/** Grows with what is typed: an invisible copy of the text sets the size. */
-function Blank({ value, placeholder, wrap, children }: { value: string; placeholder: string; wrap?: boolean; children: ReactNode }) {
-  return (
-    <span className={`${blank} ${look(!!value.trim())}`}>
-      <span aria-hidden="true" className={`${pad} invisible block overflow-hidden ${wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre"}`}>
-        {(value || placeholder) + (wrap && value.endsWith("\n") ? " " : "")}
-      </span>
-      {children}
-    </span>
-  );
-}
 
 type Status = "idle" | "sending" | "sent" | "copied" | "manual" | "error";
 
@@ -84,10 +67,7 @@ export default function Booking() {
     }
     setStatus("sending");
     try {
-      const res = await fetch(SITE.form, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(values) });
-      // Some form services answer 200 even when they refuse a message, and say so in the body
-      const reply = await res.json().catch(() => ({}));
-      if (!res.ok || String(reply.success) === "false") throw new Error(reply.message ?? String(res.status));
+      await send(SITE.form, values);
       setValues(EMPTY);
       setStatus("sent");
     } catch {
@@ -110,7 +90,7 @@ export default function Booking() {
       aria-label="Start a project"
       data-lenis-prevent
       onClose={() => window.__lenis?.start()}
-      className="booking font-footer m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-bg text-fg"
+      className="booking dotted font-footer m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-bg text-fg"
     >
       <form onSubmit={submit} className="mx-auto flex min-h-full max-w-[1100px] flex-col items-center justify-center px-5 py-20 text-center sm:px-10">
         <span aria-hidden="true" className="mb-5 block h-16 w-16 shrink-0">

@@ -21,14 +21,21 @@ const linkAttrs = ({ href, onClick, external }: LinkProps) => ({
   ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
 });
 
-type Look = { text: string; arrow?: "right" | "down"; size?: "lg" };
+export type Look = { text: string; arrow?: "right" | "down"; size?: "sm" | "lg" };
 
-const primary = (lg: boolean) =>
-  `${base} ${lg ? "h-16 pl-9 pr-1.5 text-[clamp(17px,1.15vw,21px)]" : `${regular} pl-7 pr-1.5`} relative gap-5 overflow-hidden bg-fg text-bg ring-1 ring-fg transition-colors duration-500 hover:text-[#0a0a0a]`;
+const SIZES = {
+  sm: "h-11 gap-3 whitespace-nowrap pl-5 pr-1.5 text-[15px]",
+  md: `${regular} gap-5 pl-7 pr-1.5`,
+  lg: "h-16 gap-5 pl-9 pr-1.5 text-[clamp(17px,1.15vw,21px)]",
+};
+const DOTS = { sm: "h-8 w-8", md: "h-11 w-11", lg: "h-13 w-13" };
+
+const primary = (size: keyof typeof SIZES = "md") =>
+  `${base} ${SIZES[size]} relative overflow-hidden bg-fg text-bg ring-1 ring-fg transition-colors duration-500 hover:text-[#0a0a0a]`;
 
 /** Inside of the main action: the green dot that grows to fill the pill, the label and the sliding arrow. */
 function PrimaryInside({ text, arrow, size }: Look) {
-  const dot = size === "lg" ? "h-13 w-13" : "h-11 w-11";
+  const dot = DOTS[size ?? "md"];
   const path = arrow === "down" ? "M12 5v14M6 13l6 6 6-6" : "M5 12h14M13 6l6 6-6 6";
   const slide = arrow === "down" ? ["group-hover:translate-y-8", "-translate-y-8 group-hover:translate-y-0"] : ["group-hover:translate-x-8", "-translate-x-8 group-hover:translate-x-0"];
   return (
@@ -53,7 +60,7 @@ function PrimaryInside({ text, arrow, size }: Look) {
 /** Main action: black pill whose green dot grows to fill it, arrow sliding through. */
 export function PrimaryButton(props: LinkProps & Look) {
   return (
-    <a {...linkAttrs(props)} className={primary(props.size === "lg")}>
+    <a {...linkAttrs(props)} className={primary(props.size)}>
       <PrimaryInside text={props.text} arrow={props.arrow} size={props.size} />
     </a>
   );
@@ -62,7 +69,7 @@ export function PrimaryButton(props: LinkProps & Look) {
 /** The same main action as a form's submit button. */
 export function SubmitButton({ text, disabled }: { text: string; disabled?: boolean }) {
   return (
-    <button type="submit" disabled={disabled} className={`${primary(false)} cursor-pointer disabled:cursor-default disabled:opacity-60`}>
+    <button type="submit" disabled={disabled} className={`${primary()} cursor-pointer disabled:cursor-default disabled:opacity-60`}>
       <PrimaryInside text={text} />
     </button>
   );

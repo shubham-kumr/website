@@ -8,7 +8,6 @@
 [data-theme="dark"] .flip {
   /* Black and white only: the accent is the text colour */
   --bg: #ffffff;
-  --bg-deep: #f5f5f5;
   --bg-2: #f2f2f2;
   --text: #0a0a0a;
   --muted: #6b6b6b;
@@ -16,18 +15,20 @@
   --accent: #0a0a0a;
   /* The one colour: only where it means "go" (main action, availability) */
   --signal: #22c55e;
+  /* How strong the dots of the dotted background are */
+  --dots: 17%;
   color-scheme: light;
 }
 /* Set by ThemeToggle */
 [data-theme="dark"],
 :root:not([data-theme="dark"]) .flip {
   --bg: #0a0a0a;
-  --bg-deep: #0f0f0f;
   --bg-2: #171717;
   --text: #f5f5f5;
   --muted: #9a9a9a;
   --line: #2a2a2a;
   --accent: #f5f5f5;
+  --dots: 15%;
   color-scheme: dark;
 }
 /* The theme button shows what is on now: sun in light, moon in dark */
@@ -41,7 +42,6 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-signal: var(--signal);
-  --color-bg-deep: var(--bg-deep);
   --color-bg-2: var(--bg-2);
   --color-fg: var(--text);
   --color-muted: var(--muted);
@@ -64,8 +64,15 @@ html {
   overscroll-behavior-y: none;
   overflow-x: clip;
 }
+/* The dotted paper behind every page and the booking screen */
+body,
+.dotted {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text) var(--dots), transparent) 1.1px, transparent 1.6px);
+  background-size: 32px 32px;
+  background-position: 50% 0;
+}
 body {
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--text);
   font-family: var(--ff-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;

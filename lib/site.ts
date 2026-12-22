@@ -9,7 +9,7 @@ export const SITE = {
   last: "Kumar",
   role: "Web Designer & Developer",
   location: "Noida, India",
-  email: "kumarshubham.connect@gmail.com",
+  email: "coshubhamkumar@gmail.com",
   // Your booking page (e.g. a Calendly or Cal.com URL). When set, "Book a 20-min
   // call" appears under the project sentence.
   call: "",
@@ -17,6 +17,9 @@ export const SITE = {
   // a Formspree form URL. While empty, nothing reaches you by
   // itself: the visitor's message is copied and they are shown your email address.
   form: "",
+  // Where newsletter sign-ups are sent, the same kind of link. While empty they go
+  // to `form`; with both empty, visitors are told sign-up isn't open yet.
+  newsletter: "",
   // TODO: replace with your profile URLs. The phone menu only lists the ones that
   // point to a real profile, not to a bare site such as https://x.com.
   socials: [

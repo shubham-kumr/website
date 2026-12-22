@@ -319,7 +319,7 @@ export default function StickerDrop() {
   }, [pile]);
 
   return (
-    <div ref={stage} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 select-none overflow-hidden">
+    <div ref={stage} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 select-none overflow-hidden [mask-image:linear-gradient(transparent,#000_110px)]">
       {pile &&
         ITEMS.slice(0, pile.count).map((item, i) => (
           <div

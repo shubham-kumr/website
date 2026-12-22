@@ -42,7 +42,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="top" className="font-footer relative z-10 flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-bg px-5 py-24 text-center sm:px-10">
+    <section id="top" className="font-footer relative z-10 flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-24 text-center sm:px-10">
       <h1 className="whitespace-nowrap text-[clamp(18px,calc((100vw-24px)/13.6),44px)] md:text-[clamp(20px,min(calc((100vw-80px)/23.5),9svh),74px)] font-medium leading-[1.6] tracking-[-0.035em] text-muted">
         {/* Screen readers get one steady sentence */}
         <span className="sr-only">{`I enjoy building ${NEW[0].text}, improving ${EXISTING[0].text} and shipping ${SHIPPED[0].text}.`}</span>

@@ -70,9 +70,9 @@ export default function Footer() {
 
   return (
     <div id="contact" className="relative">
-      <footer className="relative font-footer flex min-h-[100svh] w-full flex-col items-center justify-between bg-bg-deep px-5 pb-28 pt-20 text-center sm:px-10">
+      <footer className="relative font-footer flex min-h-[100svh] w-full flex-col items-center justify-between px-5 pb-28 pt-20 text-center sm:px-10">
         <div className="flex flex-1 flex-col items-center justify-center">
-          <p className="mb-[clamp(10px,2.5svh,28px)] text-[clamp(16px,1vw,20px)] text-muted">Still here?</p>
+          <p className="mb-[clamp(10px,2.5svh,28px)] text-[clamp(20px,1.5vw,28px)] text-muted">Still here?</p>
           <h2 className="whitespace-nowrap text-[clamp(min(44px,calc((100vw-40px)/7.6)),min(7vw,12svh),132px)] font-medium leading-[1] tracking-[-0.035em]">
             Let&rsquo;s work on your
             <span className="flex items-center justify-center gap-[0.35em]">

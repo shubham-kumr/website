@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Doto, Instrument_Serif, Inter_Tight, Caveat, JetBrains_Mono, Oswald, Unbounded } from "next/font/google";
 import Booking from "@/components/Booking";
+import FloatingCall from "@/components/FloatingCall";
 import Footer from "@/components/Footer";
 import InlineScript from "@/components/InlineScript";
+import Newsletter from "@/components/Newsletter";
 import SmoothScroll from "@/components/SmoothScroll";
 import Toolbar from "@/components/Toolbar";
 import "lenis/dist/lenis.css";
@@ -63,7 +65,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <Toolbar />
         {children}
+        <Newsletter />
         <Footer />
+        <FloatingCall />
         <Booking />
         <div className="grain" aria-hidden="true" />
       </body>
