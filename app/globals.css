@@ -4,19 +4,22 @@
 @custom-variant pin (@media (min-width: 768px) and (min-height: 560px));
 
 :root {
-  /* Deep obsidian, crisp white, one electric accent (emerald) */
-  --bg: #09090b;
-  --bg-deep: #050506;
-  --bg-2: #131316;
-  --text: #fafafa;
-  --muted: #8b8b94;
-  --line: #232329;
-  --accent: #10b981;
-  color-scheme: dark;
+  /* Black and white only: the accent is the text colour */
+  --bg: #ffffff;
+  --bg-deep: #f5f5f5;
+  --bg-2: #f2f2f2;
+  --text: #0a0a0a;
+  --muted: #6b6b6b;
+  --line: #e5e5e5;
+  --accent: #0a0a0a;
+  /* The one colour: only where it means "go" (main action, availability) */
+  --signal: #22c55e;
+  color-scheme: light;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-signal: var(--signal);
   --color-bg-deep: var(--bg-deep);
   --color-bg-2: var(--bg-2);
   --color-fg: var(--text);
@@ -28,6 +31,9 @@
   --font-serif: var(--ff-serif), Georgia, serif;
   --font-mono: var(--ff-mono), ui-monospace, monospace;
   --font-footer: var(--ff-footer), ui-sans-serif, system-ui, sans-serif;
+  --font-cond: var(--ff-cond), "Arial Narrow", sans-serif;
+  --font-wordmark: var(--ff-wordmark), "Arial Black", sans-serif;
+  --font-hand: var(--ff-hand), cursive;
 }
 
 html {
@@ -51,7 +57,7 @@ body {
   position: fixed;
   inset: -50%;
   z-index: 90;
-  opacity: 0.07;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 0.9s steps(6) infinite;
 }
@@ -114,7 +120,7 @@ body {
   isolation: isolate;
   border-radius: 999px;
   padding: 2px;
-  background: conic-gradient(from var(--halo), transparent 0 55%, var(--accent) 78%, #fff 86%, transparent 92%);
+  background: conic-gradient(from var(--halo), transparent 0 55%, var(--signal) 78%, #bbf7d0 86%, transparent 92%);
   animation: halo-spin 3.2s linear infinite;
 }
 .cta-halo::before {
@@ -123,16 +129,16 @@ body {
   inset: -10px;
   z-index: -1;
   border-radius: inherit;
-  background: var(--accent);
+  background: var(--signal);
   filter: blur(30px);
-  opacity: 0.28;
+  opacity: 0.22;
   animation: halo-breathe 2.8s ease-in-out infinite;
 }
 @keyframes halo-spin {
   to { --halo: 360deg; }
 }
 @keyframes halo-breathe {
-  50% { opacity: 0.5; transform: scale(1.06); }
+  50% { opacity: 0.4; transform: scale(1.06); }
 }
 
 @media (prefers-reduced-motion: reduce) {

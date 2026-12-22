@@ -16,8 +16,8 @@ export default function Process() {
   );
 
   return (
-    <section ref={root} id="process" aria-label="How it works" className="border-t border-line px-5 py-28 sm:px-10 sm:py-40">
-      <div className="mx-auto max-w-[1400px]">
+    <section ref={root} id="process" aria-label="How it works" className="flex min-h-[100svh] flex-col justify-center border-t border-line px-5 py-16 sm:px-10 sm:py-20 lg:py-12 2xl:py-20">
+      <div className="mx-auto w-full max-w-[1400px]">
         <h2 className="mb-14 font-display text-[clamp(44px,6vw,110px)] font-semibold leading-[0.9] tracking-[-0.04em] sm:mb-20">
           How it <span className="font-serif font-normal italic text-accent">works</span>
         </h2>

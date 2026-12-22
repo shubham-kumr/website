@@ -37,7 +37,7 @@ export default function BackToTop() {
           href="#top"
           aria-label="Back to top"
           tabIndex={shown ? 0 : -1}
-          className="group relative grid h-14 w-14 place-items-center rounded-full bg-bg/70 text-fg shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors duration-300 hover:bg-accent hover:text-bg sm:h-16 sm:w-16"
+          className="group relative grid h-14 w-14 place-items-center rounded-full bg-bg/80 text-fg border border-line shadow-[0_10px_30px_-10px_rgba(11,13,18,0.25)] backdrop-blur-md transition-colors duration-300 hover:bg-accent hover:text-bg sm:h-16 sm:w-16"
           onClick={() => gsap.fromTo("[data-arrow]", { yPercent: 0 }, { yPercent: -160, duration: 0.35, ease: "power2.in", yoyo: true, repeat: 1 })}
         >
           <svg viewBox="0 0 60 60" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">

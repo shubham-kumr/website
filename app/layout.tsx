@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter_Tight, Caveat, JetBrains_Mono, Oswald, Unbounded } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -30,6 +30,12 @@ const sans = localFont({
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--ff-serif" });
 // Footer font: a close free match for the reference footer (swap here to change it)
 const footer = Inter_Tight({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-footer" });
+// Condensed caps for the landing intro and links
+const cond = Oswald({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-cond" });
+// Wordmark: a free geometric match for the reference
+const wordmark = Unbounded({ subsets: ["latin"], weight: "700", variable: "--ff-wordmark" });
+// Handwritten notes in the landing section
+const hand = Caveat({ subsets: ["latin"], weight: "500", variable: "--ff-hand" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--ff-mono" });
 
 export const metadata: Metadata = {
@@ -38,12 +44,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-intro="done" className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable} ${footer.variable} antialiased`}>
+    <html lang="en" data-intro="done" className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable} ${footer.variable} ${cond.variable} ${wordmark.variable} ${hand.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

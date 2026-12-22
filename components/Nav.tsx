@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { gsap, ScrollTrigger, useGSAP, onIntro } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { NAV, SITE } from "@/lib/site";
 import Magnetic from "@/components/Magnetic";
 
@@ -19,27 +19,33 @@ export default function Nav() {
 
   useGSAP(
     () => {
-      const enter = gsap.fromTo(root.current, { yPercent: -120 }, { yPercent: 0, duration: 1, ease: "expo.out", delay: 0.6, paused: true });
-      const off = onIntro(() => enter.play());
-
-      // Hide on the way down, show on the way up
+      // The landing section has its own links, so the bar stays hidden there.
+      // Past it: hide on the way down, show on the way up.
+      gsap.set(root.current, { yPercent: -120 });
       const show = gsap.quickTo(root.current, "yPercent", { duration: 0.5, ease: "power3.out" });
-      ScrollTrigger.create({
-        start: 200,
-        end: "max",
-        onUpdate: (self) => show(self.direction === 1 ? -120 : 0),
-        onLeaveBack: () => show(0),
-      });
+      let last = window.scrollY;
+      let shown = false;
+      const onScroll = () => {
+        const y = window.scrollY;
+        const hero = document.getElementById("top")?.offsetHeight ?? 0;
+        const want = y > hero * 0.8 && (y < last - 2 || (shown && y <= last + 2));
+        if (want !== shown) {
+          shown = want;
+          show(want ? 0 : -120);
+        }
+        last = y;
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
       gsap.to("[data-progress]", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
-      return off;
+      return () => window.removeEventListener("scroll", onScroll);
     },
     { scope: root },
   );
 
   return (
     <>
-      <header ref={root} className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
-        <nav className="flex items-center justify-between px-5 py-5 text-[#fafafa] sm:px-10" aria-label="Main">
+      <header ref={root} className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-md">
+        <nav className="flex items-center justify-between px-5 py-4 text-fg sm:px-10" aria-label="Main">
           <a href="#top" className="roll-host font-display text-[clamp(20px,1.042vw,29px)] font-semibold tracking-[-0.02em]" aria-label="Back to top">
             <Roll>SK©</Roll>
           </a>
@@ -57,9 +63,9 @@ export default function Nav() {
 
           <div className="hidden md:block">
             <Magnetic>
-              <a href="#contact" className="roll-host flex items-center gap-2.5 rounded-full border border-[#fafafa]/40 px-4 py-2 text-[clamp(14px,0.729vw,20px)] font-medium">
-                <span className="pulse-dot h-2 w-2 rounded-full bg-[#10b981]" />
-                <Roll>Start a project</Roll>
+              <a href="#contact" className="roll-host flex items-center gap-2.5 rounded-full border border-fg/20 px-4 py-2 text-[clamp(14px,0.729vw,20px)] font-medium">
+                <span className="pulse-dot h-2 w-2 rounded-full bg-signal" />
+                <Roll>Book a free call</Roll>
               </a>
             </Magnetic>
           </div>
@@ -74,7 +80,7 @@ export default function Nav() {
             Menu
           </button>
         </nav>
-        <div className="h-px origin-left scale-x-0 bg-[#fafafa]/60" data-progress />
+        <div className="h-px origin-left scale-x-0 bg-accent" data-progress />
       </header>
 
       {/* Mobile menu */}

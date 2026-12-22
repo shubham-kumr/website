@@ -6,6 +6,7 @@ import Packages from "@/components/Packages";
 import Process from "@/components/Process";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import StickyCta from "@/components/StickyCta";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
         <Process />
       </main>
       <Footer />
+      <StickyCta />
       <BackToTop />
       <div className="grain" aria-hidden="true" />
     </>
