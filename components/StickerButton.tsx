@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, type MouseEvent } from "react";
+import Link from "next/link";
 import { reduced } from "@/lib/gsap";
 import { NAV_LINES } from "@/lib/stickers";
 
@@ -8,9 +9,9 @@ const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)];
 // The face is drawn tilted (-rotate-12), so the look direction is turned back by the same angle
 const TILT = (-12 * Math.PI) / 180;
 
-/** The home button: a face that watches the pointer and talks, like the ones in the pile. */
-export default function StickerButton({ quiet, onClick, className }: { quiet: boolean; onClick: () => void; className: string }) {
-  const button = useRef<HTMLButtonElement>(null);
+/** The home link: a face that watches the pointer and talks, like the ones in the pile. */
+export default function StickerButton({ quiet, onClick, className }: { quiet: boolean; onClick: (e: MouseEvent) => void; className: string }) {
+  const host = useRef<HTMLAnchorElement>(null);
   const eyes = useRef<SVGGElement>(null);
   const bubble = useRef<HTMLSpanElement>(null);
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -34,7 +35,7 @@ export default function StickerButton({ quiet, onClick, className }: { quiet: bo
     type();
   }, []);
 
-  // An open card sits where the bubble goes, so the face keeps quiet meanwhile
+  // The open menu fills the screen, so the face keeps quiet meanwhile
   useEffect(() => {
     if (!quiet) return;
     clearTimeout(typing.current);
@@ -44,7 +45,7 @@ export default function StickerButton({ quiet, onClick, className }: { quiet: bo
 
   useEffect(() => {
     const look = (e: PointerEvent) => {
-      const r = button.current!.getBoundingClientRect();
+      const r = host.current!.getBoundingClientRect();
       const dx = e.clientX - (r.left + r.width / 2);
       const dy = e.clientY - (r.top + r.height / 2);
       const reach = Math.min(1, Math.hypot(dx, dy) / 80) * 3;
@@ -68,9 +69,9 @@ export default function StickerButton({ quiet, onClick, className }: { quiet: bo
   }, [quiet, speak]);
 
   return (
-    <button
-      ref={button}
-      type="button"
+    <Link
+      ref={host}
+      href="/"
       aria-label="Home"
       onPointerEnter={() => !quiet && !talking.current && speak(pick(NAV_LINES.hover))}
       onClick={onClick}
@@ -89,6 +90,6 @@ export default function StickerButton({ quiet, onClick, className }: { quiet: bo
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-full bg-fg px-3.5 py-1.5 text-[14px] font-medium text-bg opacity-0 ring-2 ring-bg transition-opacity duration-200"
       />
-    </button>
+    </Link>
   );
 }

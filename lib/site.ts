@@ -10,13 +10,15 @@ export const SITE = {
   role: "Web Designer & Developer",
   location: "Noida, India",
   email: "kumarshubham.connect@gmail.com",
-  // Booking link for the "Book a Call" button (e.g. a Calendly or Cal.com URL).
-  // While empty, the button opens an email asking for a call.
+  // Your booking page (e.g. a Calendly or Cal.com URL). When set, "Book a 20-min
+  // call" appears under the project sentence.
   call: "",
   // Where the project form is sent: an endpoint that accepts a JSON POST, such as
-  // a Formspree form URL. While empty, the form opens the visitor's email app.
+  // a Formspree form URL. While empty, nothing reaches you by
+  // itself: the visitor's message is copied and they are shown your email address.
   form: "",
-  // TODO: replace with your profile URLs
+  // TODO: replace with your profile URLs. The phone menu only lists the ones that
+  // point to a real profile, not to a bare site such as https://x.com.
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com" },
     { label: "GitHub", href: "https://github.com/shubham-kumr" },
@@ -27,11 +29,18 @@ export const SITE = {
   version: "1.3",
 };
 
+/* The pages in the navbar. */
 export const NAV = [
-  { label: "Work", href: "#work" },
-  { label: "Packages", href: "#packages" },
-  { label: "Process", href: "#process" },
+  { label: "Work", href: "/work" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Thoughts", href: "/thoughts" },
 ];
+
+/*
+ * What the inner pages show. While false, a page is only its title and a line
+ * of text; set it to true to bring back the projects or the packages.
+ */
+export const SHOW = { work: false, pricing: false };
 
 /* The main case study: a real website, shown with screenshots from public/work. */
 export const FEATURED = {
@@ -104,7 +113,7 @@ export const PACKAGES = [
   },
 ];
 
-/* Posts listed under "Thoughts" in the navbar, newest first, e.g. { title: "…", date: "Jan 2027", href: "https://…" } */
+/* Posts listed on the Thoughts page, newest first, e.g. { title: "…", date: "Jan 2027", href: "https://…" } */
 export const THOUGHTS: { title: string; date: string; href: string }[] = [];
 
 export const PROCESS = [

@@ -23,7 +23,8 @@ export function scrollToHash(hash: string) {
 export default function SmoothScroll() {
   useEffect(() => {
     if (reduced()) return;
-    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+    // Smooths each wheel step but stops soon after the wheel does; no bounce past the ends
+    const lenis = new Lenis({ lerp: 0.2, wheelMultiplier: 1, overscroll: false, stopInertiaOnNavigate: true });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
@@ -38,6 +39,7 @@ export default function SmoothScroll() {
 
     // Hijack in-page links so they glide instead of jump
     const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented) return;
       const a = (e.target as HTMLElement).closest("a[href^='#']") as HTMLAnchorElement | null;
       if (!a) return;
       e.preventDefault();

@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 import Scramble from "@/components/Scramble";
 import { CALL_URL, openBooking } from "@/components/Booking";
@@ -58,39 +57,6 @@ function Clock() {
 }
 
 export default function Footer() {
-  const root = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLElement>(null);
-  // When the footer fits the screen it sits fixed underneath the page and is
-  // revealed as the page scrolls away; otherwise it simply scrolls in.
-  const [h, setH] = useState<number | null>(null);
-  const [reveal, setReveal] = useState(true);
-  useEffect(() => {
-    const el = inner.current!;
-    const measure = () => {
-      setH(el.offsetHeight);
-      setReveal(el.offsetHeight <= window.innerHeight);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
-  useGSAP(
-    () => {
-      gsap.from("[data-rise]", {
-        yPercent: -25,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true },
-      });
-    },
-    { scope: root },
-  );
-
   // The email link opens the visitor's mail app and also copies the address,
   // so it still works for people who use webmail.
   const [toast, setToast] = useState(false);
@@ -103,17 +69,9 @@ export default function Footer() {
   const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("New website project")}`;
 
   return (
-    <div
-      ref={root}
-      id="contact"
-      className="relative"
-      style={reveal ? { height: h ?? "100svh", clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" } : undefined}
-    >
-      <footer
-        ref={inner}
-        className={`${reveal ? "fixed bottom-0 left-0" : "relative"} font-footer flex min-h-[100svh] w-full flex-col items-center justify-between bg-bg-deep px-5 pb-28 pt-20 text-center sm:px-10`}
-      >
-        <div data-rise className="flex flex-1 flex-col items-center justify-center">
+    <div id="contact" className="relative">
+      <footer className="relative font-footer flex min-h-[100svh] w-full flex-col items-center justify-between bg-bg-deep px-5 pb-28 pt-20 text-center sm:px-10">
+        <div className="flex flex-1 flex-col items-center justify-center">
           <p className="mb-[clamp(10px,2.5svh,28px)] text-[clamp(16px,1vw,20px)] text-muted">Still here?</p>
           <h2 className="whitespace-nowrap text-[clamp(min(44px,calc((100vw-40px)/7.6)),min(7vw,12svh),132px)] font-medium leading-[1] tracking-[-0.035em]">
             Let&rsquo;s work on your
@@ -132,7 +90,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div data-rise className="flex flex-col items-center gap-[clamp(8px,2svh,24px)] pt-[clamp(20px,5svh,64px)] text-[clamp(15px,0.83vw,18px)] leading-[1.5] text-fg/75">
+        <div className="flex flex-col items-center gap-[clamp(8px,2svh,24px)] pt-[clamp(20px,5svh,64px)] text-[clamp(15px,0.83vw,18px)] leading-[1.5] text-fg/75">
           <address className="not-italic">
             <span className="text-fg">{SITE.name}</span>
             <br />

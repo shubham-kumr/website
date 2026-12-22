@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Doto, Instrument_Serif, Inter_Tight, Caveat, JetBrains_Mono, Oswald, Unbounded } from "next/font/google";
+import Booking from "@/components/Booking";
+import Footer from "@/components/Footer";
 import InlineScript from "@/components/InlineScript";
+import SmoothScroll from "@/components/SmoothScroll";
+import Toolbar from "@/components/Toolbar";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -56,7 +60,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {/* Restore the visitor's saved theme before anything is painted */}
         <InlineScript html={`try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}`} />
+        <SmoothScroll />
+        <Toolbar />
         {children}
+        <Footer />
+        <Booking />
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );
