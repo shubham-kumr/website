@@ -5,6 +5,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { SITE } from "@/lib/site";
 import Scramble from "@/components/Scramble";
 import { PrimaryButton, SecondaryButton } from "@/components/Buttons";
+import StickerDrop from "@/components/StickerDrop";
 
 const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
 
@@ -80,11 +81,11 @@ export default function Footer() {
     >
       <footer
         ref={inner}
-        className={`${reveal ? "fixed bottom-0 left-0" : "relative"} font-footer flex min-h-[100svh] w-full flex-col items-center justify-between bg-bg-deep px-5 pb-5 pt-24 text-center sm:px-10`}
+        className={`${reveal ? "fixed bottom-0 left-0" : "relative"} font-footer flex min-h-[100svh] w-full flex-col items-center justify-between bg-bg-deep px-5 pb-28 pt-[clamp(20px,5svh,64px)] text-center sm:px-10`}
       >
         <div data-rise className="flex flex-1 flex-col items-center justify-center">
-          <p className="mb-5 text-[clamp(16px,1vw,20px)] text-muted sm:mb-7">Still here?</p>
-          <h2 className="text-[clamp(44px,7vw,132px)] font-medium leading-[1] tracking-[-0.035em]">
+          <p className="mb-[clamp(10px,2.5svh,28px)] text-[clamp(16px,1vw,20px)] text-muted">Still here?</p>
+          <h2 className="text-[clamp(44px,min(7vw,12svh),132px)] font-medium leading-[1] tracking-[-0.035em]">
             Let&rsquo;s work on your
             <span className="flex items-center justify-center gap-[0.35em]">
               next
@@ -95,13 +96,13 @@ export default function Footer() {
             </span>
           </h2>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-3 sm:mt-14 sm:gap-4">
+          <div className="mt-[clamp(20px,5svh,56px)] flex flex-wrap justify-center gap-3 sm:gap-4">
             <PrimaryButton href={mail} onClick={onEmail} text="Email Me" />
             <SecondaryButton href={call} external={!!SITE.call} text="Book a Call" tag="Free" />
           </div>
         </div>
 
-        <div data-rise className="flex flex-col items-center gap-6 pt-16 text-[clamp(15px,0.83vw,18px)] leading-[1.5] text-fg/75">
+        <div data-rise className="flex flex-col items-center gap-[clamp(8px,2svh,24px)] pt-[clamp(20px,5svh,64px)] text-[clamp(15px,0.83vw,18px)] leading-[1.5] text-fg/75">
           <address className="not-italic">
             <span className="text-fg">{SITE.name}</span>
             <br />
@@ -115,9 +116,12 @@ export default function Footer() {
           <Clock />
         </div>
 
-        <p className="mt-6 self-start pr-20 text-left text-[13px] text-muted sm:absolute sm:bottom-5 sm:left-10 sm:mt-0">
+        <p className="mt-[clamp(8px,2svh,24px)] self-start pr-20 text-left text-[13px] text-muted sm:absolute sm:bottom-28 sm:left-10 sm:mt-0">
           © {SITE.year} {SITE.name} · v{SITE.version}
         </p>
+
+        {/* Lands in the empty strip left by the footer's bottom padding */}
+        <StickerDrop />
 
         <div
           role="status"

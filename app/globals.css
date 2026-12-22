@@ -108,6 +108,17 @@ body {
 }
 
 
+/* Blinking eyes on the footer's sticker faces */
+.sticker-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sticker-blink 4.6s infinite;
+}
+@keyframes sticker-blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(0.1); }
+}
+
 /* Attention ring for the main call to action: a light travelling round the
    button plus a soft breathing glow behind it */
 @property --halo {
