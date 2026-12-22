@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import BookButton from "@/components/BookButton";
-import { Sticker } from "@/components/Face";
-import { ScrambleLabel, ScrambleText } from "@/components/Scramble";
+import Pill from "@/components/Pill";
+import { ScrambleLabel } from "@/components/Scramble";
 import { reduced } from "@/lib/gsap";
-import { STICKERS } from "@/lib/stickers";
 
 /*
  * The landing section: one sentence, the offer and two actions, centred. The
@@ -32,24 +30,6 @@ const SHIPPED: Pair[] = [
   { sticker: "globe", text: "websites" },
   { sticker: "robot", text: "apps" },
 ];
-const art = (name: string) => STICKERS.find((s) => s.name === name)!;
-
-const pill = "relative -top-[0.09em] inline-flex items-center gap-[0.22em] whitespace-nowrap rounded-[0.42em] border-2 py-[0.1em] pl-[0.22em] pr-[0.36em] align-middle leading-[1.15]";
-const icon = "block h-[0.95em] w-[0.95em] shrink-0";
-
-function Pill({ words, turn, look, motion }: { words: Pair[]; turn: number; look: string; motion: string }) {
-  const { sticker, text } = words[turn % words.length];
-  return (
-    <span className={`${pill} ${look}`}>
-      <span className={icon}>
-        <span key={turn} className={`${motion} block`}>
-          <Sticker {...art(sticker)} />
-        </span>
-      </span>
-      <ScrambleText text={text} />
-    </span>
-  );
-}
 
 export default function Hero() {
   const [turn, setTurn] = useState(0);
@@ -68,10 +48,10 @@ export default function Hero() {
         <span className="sr-only">{`I enjoy building ${NEW[0].text}, improving ${EXISTING[0].text} and shipping ${SHIPPED[0].text}.`}</span>
         {/* Two lines; on phones that would be tiny, so there each part gets its own */}
         <span aria-hidden="true" className="rise block">
-          I enjoy building <Pill words={NEW} turn={turn} look="border-dashed border-fg/35 text-fg" motion="swap-in" />,
+          I enjoy building <Pill {...NEW[turn % NEW.length]} look="dashed" motion="swap-in" />,
           <br className="md:hidden" /> improving <br className="max-md:hidden" />
-          <Pill words={EXISTING} turn={turn} look="border-transparent bg-fg/[0.07] text-fg" motion="fix-up" />
-          <br className="md:hidden" /> and shipping <Pill words={SHIPPED} turn={turn} look="border-fg bg-fg text-bg" motion="ship-in" />.
+          <Pill {...EXISTING[turn % EXISTING.length]} look="soft" motion="fix-up" />
+          <br className="md:hidden" /> and shipping <Pill {...SHIPPED[turn % SHIPPED.length]} look="solid" motion="ship-in" />.
         </span>
       </h1>
 
@@ -81,12 +61,12 @@ export default function Hero() {
 
       <div className="mt-[clamp(24px,5svh,48px)] flex flex-wrap justify-center gap-3 sm:gap-4">
         <BookButton text="Book a free call" />
-        <Link
-          href="/work"
+        <a
+          href="#work"
           className="flex h-14 items-center rounded-full border border-fg/25 px-7 text-[clamp(16px,0.94vw,19px)] font-medium transition-colors duration-500 hover:border-fg hover:bg-fg/[0.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <ScrambleLabel text="See my work" />
-        </Link>
+          <ScrambleLabel text="See projects" />
+        </a>
       </div>
     </section>
   );

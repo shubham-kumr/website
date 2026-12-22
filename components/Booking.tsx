@@ -85,7 +85,9 @@ export default function Booking() {
     setStatus("sending");
     try {
       const res = await fetch(SITE.form, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(values) });
-      if (!res.ok) throw new Error(String(res.status));
+      // Some form services answer 200 even when they refuse a message, and say so in the body
+      const reply = await res.json().catch(() => ({}));
+      if (!res.ok || String(reply.success) === "false") throw new Error(reply.message ?? String(res.status));
       setValues(EMPTY);
       setStatus("sent");
     } catch {

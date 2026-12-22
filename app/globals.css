@@ -3,7 +3,9 @@
 /* Wide AND tall enough for the pinned sideways work gallery (matches Work.tsx) */
 @custom-variant pin (@media (min-width: 768px) and (min-height: 560px));
 
-:root {
+/* .flip shows a part of the page in the opposite theme */
+:root,
+[data-theme="dark"] .flip {
   /* Black and white only: the accent is the text colour */
   --bg: #ffffff;
   --bg-deep: #f5f5f5;
@@ -17,7 +19,8 @@
   color-scheme: light;
 }
 /* Set by ThemeToggle */
-[data-theme="dark"] {
+[data-theme="dark"],
+:root:not([data-theme="dark"]) .flip {
   --bg: #0a0a0a;
   --bg-deep: #0f0f0f;
   --bg-2: #171717;

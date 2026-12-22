@@ -29,66 +29,72 @@ export const SITE = {
   version: "1.3",
 };
 
-/* The pages in the navbar. */
+/* The links in the navbar: pages, or a section of the home page as /#id. */
 export const NAV = [
-  { label: "Work", href: "/work" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Work", href: "/#work" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "Thoughts", href: "/thoughts" },
 ];
 
 /*
- * What the inner pages show. While false, a page is only its title and a line
- * of text; set it to true to bring back the projects or the packages.
+ * The work section of the home page. For now it shows little-known open-source sites by
+ * other people, which `about` says. To show your own: replace `projects`
+ * and rewrite `lead`, `tail` and `about`, which make up
+ * "<lead> <title>, <kind> <tail>". `icon` is a sticker from lib/stickers.ts.
  */
-export const SHOW = { work: false, pricing: false };
-
-/* The main case study: a real website, shown with screenshots from public/work. */
-export const FEATURED = {
-  title: "Bark & Bubbles",
-  kind: "Pet grooming spa · Gaur City",
-  year: "2026",
-  summary:
-    "A friendly website for a local pet spa: services, cage-free boarding and the pet store on one page, with slot booking and one-tap calling, so visitors become bookings.",
-  did: ["Design", "Development", "Booking flow", "Mobile-first"],
-  images: {
-    hero: "/work/barkandbubbles-hero.jpg",
-    mobile: "/work/barkandbubbles-mobile.jpg",
-  },
-  url: "https://barkandbubbles.vercel.app",
-  code: "https://github.com/shubham-kumr/barkandbubbles",
+type Project = { title: string; icon: string; kind: string; summary: string; image: string; live: string; code: string };
+export const WORK: { lead: string; tail: string; about: string; projects: Project[] } = {
+  lead: "I like",
+  tail: "done well.",
+  about: "Small open-source sites by other people that I think look great. My own work will be here soon.",
+  projects: [
+    {
+      title: "Quiet Bar",
+      icon: "signpost",
+      kind: "a bar website",
+      summary: "A dark, vintage website for a bar, with its hours, menu, gallery and location.",
+      image: "/work/oss-quietbar.jpg",
+      live: "https://quiet-bar-theme.larryxue.dev",
+      code: "https://github.com/itsyujay/quiet-bar",
+    },
+    {
+      title: "Positivus",
+      icon: "chat",
+      kind: "an agency site",
+      summary: "A bold, friendly landing page for a digital marketing agency.",
+      image: "/work/oss-positivus.jpg",
+      live: "https://positivus-blond-six.vercel.app",
+      code: "https://github.com/JohnMwendwa/positivus-landing-page",
+    },
+    {
+      title: "Lumen",
+      icon: "rocket",
+      kind: "a tech site",
+      summary: "A cinematic landing page with a glowing 3D scene that follows your scroll.",
+      image: "/work/oss-lumen.jpg",
+      live: "https://middlesugar7000.github.io/lumen-saas-landing-page-template/",
+      code: "https://github.com/MiddleSugar7000/lumen-saas-landing-page-template",
+    },
+    {
+      title: "Vetra",
+      icon: "palette",
+      kind: "a product page",
+      summary: "A dark, glassy landing page for a design tool.",
+      image: "/work/oss-vetra.jpg",
+      live: "https://vetra-ten.vercel.app",
+      code: "https://github.com/Shreyas-29/vetra",
+    },
+  ],
 };
-
-/* Open-source projects with a live site: shown as cards under the case study. */
-export const OPEN_SOURCE = [
-  {
-    title: "Route System",
-    kind: "Live map app",
-    summary: "Type two places and see the route and travel time on an interactive map.",
-    tags: ["Leaflet", "Node.js"],
-    image: "/work/routesystem.jpg",
-    focus: "left top", // keep the route panel in view
-    live: "https://routesystem.vercel.app",
-    code: "https://github.com/shubham-kumr/routesystem",
-  },
-  {
-    title: "NFTVerse",
-    kind: "Web3 app",
-    summary: "Connect a MetaMask wallet, mint your own NFTs and send them to any Ethereum address.",
-    tags: ["Web3.js", "Solidity", "ERC-721"],
-    image: "/work/nftverse.jpg",
-    focus: "center top",
-    live: "https://nftverse-three.vercel.app",
-    code: "https://github.com/shubham-kumr/nftverse",
-  },
-];
 
 /*
  * What a client can buy. Set `price` (e.g. "From ₹15,000") to show it;
- * when empty the card shows "Get a quote".
+ * when empty the card shows "Get a quote". `icon` is a sticker from lib/stickers.ts.
  */
 export const PACKAGES = [
   {
     name: "Landing page",
+    icon: "rocket",
     for: "For launching a product, event or offer",
     price: "",
     time: "1–2 weeks",
@@ -97,6 +103,7 @@ export const PACKAGES = [
   },
   {
     name: "Business website",
+    icon: "signpost",
     for: "For shops, studios, clinics and local services",
     price: "",
     time: "2–4 weeks",
@@ -105,6 +112,7 @@ export const PACKAGES = [
   },
   {
     name: "Custom web app",
+    icon: "chip",
     for: "For startups that need more than pages",
     price: "",
     time: "4+ weeks",

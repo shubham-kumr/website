@@ -2,11 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { MouseEvent } from "react";
+import { scrollToHash } from "@/components/SmoothScroll";
 import { NAV, SITE } from "@/lib/site";
 
-/* The toolbar's options, each a page of its own: in the bar on wider screens, on a full screen on phones. */
+/* The toolbar's options, in the bar on wider screens, on a full screen on phones. */
 
 const focus = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent";
+
+/** A link to a section of the page we are already on glides there instead of jumping. */
+function glide(e: MouseEvent, path: string, href: string) {
+  const [page, id] = href.split("#");
+  if (!id || page !== path) return;
+  e.preventDefault();
+  // Wait a moment, so an open phone menu has let go of the page
+  setTimeout(() => scrollToHash(`#${id}`), 0);
+}
 
 /** Wider screens: the options in the bar; the current page is marked. */
 export function BarLinks() {
@@ -15,6 +26,7 @@ export function BarLinks() {
     <Link
       key={href}
       href={href}
+      onClick={(e) => glide(e, path, href)}
       aria-current={path === href ? "page" : undefined}
       className={`hidden h-10 shrink-0 items-center rounded-full px-4 text-[14px] font-medium transition-colors duration-200 sm:flex ${path === href ? "bg-fg/10" : "hover:bg-fg/[0.06]"} ${focus}`}
     >
@@ -55,7 +67,7 @@ export function PhoneMenu({ open, onPick }: { open: boolean; onPick: () => void 
       <ul className="text-[clamp(46px,14.5vw,64px)] font-medium leading-[1.18] tracking-[-0.045em]">
         {NAV.map(({ label, href }, i) => (
           <li key={href} className={`transition duration-500 ease-[cubic-bezier(.2,.9,.2,1)] ${open ? "" : "translate-y-6 opacity-0"}`} style={{ transitionDelay: open ? `${60 + i * 50}ms` : "0ms" }}>
-            <Link href={href} onClick={onPick} aria-current={path === href ? "page" : undefined} className={`${line} ${path === href ? "text-white/50" : ""}`}>
+            <Link href={href} onClick={(e) => { onPick(); glide(e, path, href); }} aria-current={path === href ? "page" : undefined} className={`${line} ${path === href ? "text-white/50" : ""}`}>
               {label}
             </Link>
           </li>
