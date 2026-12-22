@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Doto, Instrument_Serif, Inter_Tight, Caveat, JetBrains_Mono, Oswald, Unbounded } from "next/font/google";
 import Booking from "@/components/Booking";
-import FloatingCall from "@/components/FloatingCall";
+import FloatingButtons from "@/components/FloatingButtons";
 import Footer from "@/components/Footer";
 import InlineScript from "@/components/InlineScript";
 import Newsletter from "@/components/Newsletter";
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Newsletter />
         <Footer />
-        <FloatingCall />
+        <FloatingButtons />
         <Booking />
         <div className="grain" aria-hidden="true" />
       </body>
